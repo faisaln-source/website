@@ -29,9 +29,9 @@ export const Footer = () => {
         className={styles.mobile}
         maxWidth="xl"
         fillWidth
-        style={{ maxWidth: "min(1480px, 100%)" }}
+        style={{ maxWidth: "min(1280px, 100%)" }}
         paddingY="8"
-        paddingX="16"
+        paddingX="32"
         gap="16"
         horizontal="between"
         vertical="center"

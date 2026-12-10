@@ -1000,3 +1000,4 @@
 .gradientText { color: #d0703f !important; }
 :global([data-theme="light"]) .gradientText { color: #a3461f !important; }
 .ctaBanner, :global([data-theme="light"]) .ctaBanner { background: var(--surface-background) !important; }
+:global([data-theme="light"]) .pageContainer { background: transparent !important; }

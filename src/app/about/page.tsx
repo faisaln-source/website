@@ -46,8 +46,8 @@ const STATS = [
 
 const TECH_CATEGORIES = [
   {
-    title: "Frontend",
-    desc: "Responsive, pixel-perfect design tuned for strong Core Web Vitals scores.",
+    title: "On screen",
+    desc: "What your customers see. Pages that load quickly on mobile data and work on every screen size.",
     chips: [
       { name: "React 19", icon: "react" as const },
       { name: "Next.js 16", icon: "nextjs" as const },
@@ -57,8 +57,8 @@ const TECH_CATEGORIES = [
     ],
   },
   {
-    title: "Backend and cloud",
-    desc: "Reliable databases, real-time sync, and scalable serverless API integrations.",
+    title: "Behind the scenes",
+    desc: "Where your records live. Databases with backups, secure logins, and hosting that grows as you do.",
     chips: [
       { name: "Node.js", icon: "node" as const },
       { name: "Supabase", icon: "supabase" as const },
@@ -217,11 +217,11 @@ export default function About() {
           <div className={styles.sectionHeader}>
             <span className={styles.sectionEyebrow}>Architecture</span>
             <h2 className={styles.sectionTitle}>
-              Modern stack, production-grade reliability
+              What your software is built with
             </h2>
             <p className={styles.sectionSubtitle}>
-              MakeWise uses proven, modern technologies for fast load times, minimal
-              bloat, and strong security.
+              The same tools large companies use, chosen so your site loads fast on a phone, your
+              data stays safe, and any developer can pick up the code later.
             </p>
           </div>
 
