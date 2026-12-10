@@ -124,3 +124,18 @@
   .arrow span { display: none; }
 }
 .price small { display: block; margin-top: 3px; font-family: var(--font-body); font-size: 12px; color: var(--neutral-on-background-weak); }
+
+@media (max-width: 600px) {
+  .heroFacts > div { padding: 14px 14px 0 0; }
+  .heroFacts > div + div { padding-left: 14px; }
+  .heroFacts dt { white-space: nowrap; font-size: 12px; }
+  .heroFacts dd { font-size: 24px; white-space: nowrap; }
+  .heroVisual { padding: 56px 0 8px 12px; }
+  .top { margin: 0 0 56px; padding: 20px 16px 4px; }
+  .rowNum, .arrow, .table thead th:last-child { display: none; }
+  .table th, .table td { padding: 16px 10px 16px 0; }
+  .row th:first-child { padding-left: 0; }
+  .table tbody th { font-size: 17px; }
+  .price { font-size: 16px; text-align: right; }
+  .table thead th:nth-child(2) { text-align: right; }
+}

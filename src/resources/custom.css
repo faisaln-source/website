@@ -293,10 +293,10 @@ html, body { overflow-x: clip; }
 /* native controls (select lists, scrollbars) follow the site theme */
 [data-theme="dark"] { color-scheme: dark; }
 [data-theme="light"] { color-scheme: light; }
-/* Once UI buttons render as Button-module__…__primary without data-variant */
-a[class*="Button-module"][class*="__primary"],
-button[class*="Button-module"][class*="__primary"] { background: #b4532a !important; border-color: #b4532a !important; color: #fdf8f3 !important; }
-a[class*="Button-module"][class*="__primary"] *,
-button[class*="Button-module"][class*="__primary"] * { color: #fdf8f3 !important; -webkit-text-fill-color: #fdf8f3 !important; }
-a[class*="Button-module"][class*="__primary"]:hover,
-button[class*="Button-module"][class*="__primary"]:hover { background: #9a4522 !important; }
+/* Once UI primary buttons: class is Button-module__x__primary in dev, x_primary in production */
+a.button[class*="_primary"],
+button.button[class*="_primary"] { background: #b4532a !important; border-color: #b4532a !important; color: #fdf8f3 !important; }
+a.button[class*="_primary"] *,
+button.button[class*="_primary"] * { color: #fdf8f3 !important; -webkit-text-fill-color: #fdf8f3 !important; }
+a.button[class*="_primary"]:hover,
+button.button[class*="_primary"]:hover { background: #9a4522 !important; }

@@ -67,7 +67,7 @@ const SWATCH_SERVICES: SwatchItem[] = [
     },
   },
   {
-    title: "ClinicDesk Dental Software",
+    title: "ClinicDesk Software",
     description: "A Windows app for dental clinics: patient records, tooth charts, doctor schedules, consultations and billing. Works offline and installs in 3 working days.",
     tags: ["Works offline", "₹8,500/year or ₹15,000 lifetime"],
     color: "#B4532A",
@@ -211,6 +211,7 @@ export default function HomeClient() {
         {/* ── CONTACT WITH GLOBE ── */}
         <section
           id="contact"
+          className={styles.contactWrap}
           style={{
             width: "100vw",
             marginLeft: "calc(50% - 50vw)",

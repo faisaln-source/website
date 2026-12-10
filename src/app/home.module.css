@@ -667,3 +667,5 @@
 /* ── Consistency pass: one heading weight, sentence-case labels, no gradient text ── */
 .featureHighlight, .featureTag, .statLabel { text-transform: none !important; letter-spacing: 0.01em !important; }
 .counter, .typewriter { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--brand-on-background-medium) !important; filter: none !important; }
+
+@media (max-width: 767px) { .contactWrap { padding: 0 20px; box-sizing: border-box; } }
