@@ -17,25 +17,26 @@ body[data-theme="dark"] {
 [data-theme="light"],
 html[data-theme="light"],
 body[data-theme="light"] {
-  /* Warm tactile oat/sand page canvas */
-  --page-background: #ebe6dc !important;
-  --surface-background: #faf8f5 !important;
+  /* Warm paper canvas: page and cards are distinct but both warm */
+  --page-background: #f4eee5 !important;
+  --surface-background: #fbf8f3 !important;
 
-  /* Rich high-contrast text — darkened for optimal legibility (Design fix #3) */
-  --neutral-on-background-strong: #0f172a !important;
-  --neutral-on-background-medium: #1e293b !important;
-  --neutral-on-background-weak: #292524 !important;
+  /* Warm ink with a real hierarchy: strong > medium > weak */
+  --neutral-on-background-strong: #1f1712 !important;
+  --neutral-on-background-medium: #3d3129 !important;
+  --neutral-on-background-weak: #6b5d52 !important;
 
-  /* Subtle, warm card border tokens */
-  --neutral-alpha-weak: rgba(120, 80, 40, 0.12) !important;
-  --neutral-alpha-medium: rgba(120, 80, 40, 0.22) !important;
-  --neutral-alpha-strong: rgba(120, 80, 40, 0.35) !important;
-  --neutral-border-weak: rgba(120, 80, 40, 0.14) !important;
-  --neutral-border-medium: rgba(120, 80, 40, 0.26) !important;
+  /* Subtle, warm borders */
+  --neutral-alpha-weak: rgba(90, 60, 35, 0.10) !important;
+  --neutral-alpha-medium: rgba(90, 60, 35, 0.18) !important;
+  --neutral-alpha-strong: rgba(90, 60, 35, 0.32) !important;
+  --neutral-border-weak: rgba(90, 60, 35, 0.12) !important;
+  --neutral-border-medium: rgba(90, 60, 35, 0.22) !important;
 
   /* Grounded luxury button tokens — Obsidian charcoal in light mode, calm and refined */
   --brand-background-strong: #1c1917 !important;
-  --brand-on-background-strong: #c2410c !important;
+  --brand-on-background-strong: #a3461f !important;
+  --brand-on-background-medium: #b4532a !important;
   --brand-solid-medium: #1c1917 !important;
   --brand-on-solid-strong: #ffffff !important;
   --brand-on-solid-medium: #ffffff !important;
@@ -76,11 +77,11 @@ a[class*="primary"],
 [data-theme="light"] .btnPrimary,
 [data-theme="light"] [class*="btnPrimary"],
 [data-theme="light"] #contact-submit {
-  background: #1c1917 !important;
-  border-color: #292524 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  fill: #ffffff !important;
+  background: #b4532a !important;
+  border-color: #b4532a !important;
+  color: #fdf8f3 !important;
+  -webkit-text-fill-color: #fdf8f3 !important;
+  fill: #fdf8f3 !important;
 }
 
 [data-theme="light"] button[data-variant="primary"] *,
@@ -88,9 +89,9 @@ a[class*="primary"],
 [data-theme="light"] .btnPrimary *,
 [data-theme="light"] [class*="btnPrimary"] *,
 [data-theme="light"] #contact-submit * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  fill: #ffffff !important;
+  color: #fdf8f3 !important;
+  -webkit-text-fill-color: #fdf8f3 !important;
+  fill: #fdf8f3 !important;
 }
 
 [data-theme="light"] button[data-variant="primary"]:hover,
@@ -98,10 +99,10 @@ a[class*="primary"],
 [data-theme="light"] .btnPrimary:hover,
 [data-theme="light"] [class*="btnPrimary"]:hover,
 [data-theme="light"] #contact-submit:hover {
-  background: #292524 !important;
+  background: #9a4522 !important;
 }
 
-/* ── Dark Mode Primary Buttons (Fix invisible white-on-white text) ── */
+/* ── Dark Mode Primary Buttons (terracotta, same as light) ── */
 :root:not([data-theme="light"]) button[data-variant="primary"],
 :root:not([data-theme="light"]) a[data-variant="primary"],
 :root:not([data-theme="light"]) .btnPrimary,
@@ -112,11 +113,11 @@ a[class*="primary"],
 [data-theme="dark"] .btnPrimary,
 [data-theme="dark"] [class*="btnPrimary"],
 [data-theme="dark"] #contact-submit {
-  background: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.95) !important;
-  color: #0c0a09 !important;
-  -webkit-text-fill-color: #0c0a09 !important;
-  fill: #0c0a09 !important;
+  background: #b4532a !important;
+  border-color: #b4532a !important;
+  color: #fdf8f3 !important;
+  -webkit-text-fill-color: #fdf8f3 !important;
+  fill: #fdf8f3 !important;
 }
 
 :root:not([data-theme="light"]) button[data-variant="primary"] *,
@@ -129,9 +130,9 @@ a[class*="primary"],
 [data-theme="dark"] .btnPrimary *,
 [data-theme="dark"] [class*="btnPrimary"] *,
 [data-theme="dark"] #contact-submit * {
-  color: #0c0a09 !important;
-  -webkit-text-fill-color: #0c0a09 !important;
-  fill: #0c0a09 !important;
+  color: #fdf8f3 !important;
+  -webkit-text-fill-color: #fdf8f3 !important;
+  fill: #fdf8f3 !important;
 }
 
 :root:not([data-theme="light"]) button[data-variant="primary"]:hover,
@@ -144,8 +145,8 @@ a[class*="primary"],
 [data-theme="dark"] .btnPrimary:hover,
 [data-theme="dark"] [class*="btnPrimary"]:hover,
 [data-theme="dark"] #contact-submit:hover {
-  background: #e4e4e7 !important;
-  color: #0c0a09 !important;
+  background: #9a4522 !important;
+  color: #fdf8f3 !important;
 }
 
 /* Swatch Accordion CTAs */
@@ -202,7 +203,7 @@ a[class*="primary"],
   align-items: center !important;
   justify-content: center !important;
   font-weight: 600 !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 /* Dark mode outline button */
@@ -273,3 +274,29 @@ a[class*="primary"],
     padding-bottom: 110px !important;
   }
 }
+
+/* Hero CTA keeps its own colours in both themes */
+a[class*="heroCtaPrimary"] { color: #fdf8f3 !important; background: #b4532a !important; }
+a[class*="heroCtaPrimary"]:hover { background: #9a4522 !important; }
+
+/* ── Scroll reveal (only hides once JS is running) ── */
+.reveal-ready [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); }
+[data-reveal] { transition: opacity .8s ease, transform .8s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+  [data-reveal] { transition: none; }
+}
+
+/* full-bleed bands use 100vw; never allow sideways scroll */
+html, body { overflow-x: clip; }
+
+/* native controls (select lists, scrollbars) follow the site theme */
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+/* Once UI buttons render as Button-module__…__primary without data-variant */
+a[class*="Button-module"][class*="__primary"],
+button[class*="Button-module"][class*="__primary"] { background: #b4532a !important; border-color: #b4532a !important; color: #fdf8f3 !important; }
+a[class*="Button-module"][class*="__primary"] *,
+button[class*="Button-module"][class*="__primary"] * { color: #fdf8f3 !important; -webkit-text-fill-color: #fdf8f3 !important; }
+a[class*="Button-module"][class*="__primary"]:hover,
+button[class*="Button-module"][class*="__primary"]:hover { background: #9a4522 !important; }

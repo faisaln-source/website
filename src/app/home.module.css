@@ -9,8 +9,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 48px;
-  padding-top: 24px;
+  gap: 0;
+  padding-top: 0;
   scroll-margin-top: 72px;
 }
 
@@ -76,10 +76,7 @@
   overflow: hidden;
   position: relative;
   border: 1px solid rgba(167, 139, 250, 0.2);
-  box-shadow:
-    0 0 0 1px rgba(167, 139, 250, 0.1),
-    0 32px 80px -16px rgba(0, 0, 0, 0.6),
-    0 0 120px -20px rgba(139, 92, 246, 0.3);
+  box-shadow: none;
   animation: heroFloat 6s ease-in-out infinite;
 }
 @keyframes heroFloat {
@@ -194,7 +191,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 .serviceTab:hover {
@@ -207,9 +204,7 @@
   border-color: var(--tab-color, var(--brand-background-strong));
   background: color-mix(in srgb, var(--tab-color, var(--brand-background-strong)) 15%, transparent);
   color: var(--neutral-on-background-strong);
-  box-shadow:
-    0 4px 16px color-mix(in srgb, var(--tab-color, var(--brand-background-strong)) 30%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--tab-color) 40%, transparent);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -280,7 +275,7 @@
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 0 8px currentColor;
+  box-shadow: none;
 }
 
 .svcCtaPanel {
@@ -413,7 +408,7 @@
 .featureCard:hover,
 .featureCardHovered {
   border-color: var(--brand-alpha-medium);
-  box-shadow: 0 16px 48px -8px rgba(139, 92, 246, 0.2);
+  box-shadow: none;
   transform: translateY(-6px) scale(1.01);
 }
 .featureCardInner {
@@ -574,13 +569,13 @@
 :global([data-theme="light"]) .featureCard {
   background: var(--surface-background);
   border: 1px solid rgba(120, 80, 40, 0.14);
-  box-shadow: 0 4px 20px -4px rgba(120, 80, 40, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
 :global([data-theme="light"]) .featureCard:hover,
 :global([data-theme="light"]) .featureCardHovered {
   border-color: var(--brand-background-strong);
-  box-shadow: 0 18px 40px -8px rgba(234, 88, 12, 0.22);
+  box-shadow: none;
 }
 
 :global([data-theme="light"]) .featureIconBox {
@@ -611,3 +606,64 @@
     transparent 60%
   );
 }
+
+/* ── Why list (replaces card grid) ── */
+.whyList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; border-top: 1px solid var(--neutral-alpha-weak); }
+.whyList li { display: grid; grid-template-columns: 48px 1fr; gap: 4px 12px; padding: 24px 0; border-bottom: 1px solid var(--neutral-alpha-weak); }
+.whyList li > :not(.whyNum) { grid-column: 2; }
+.whyNum { grid-row: span 2; font-family: var(--font-code); font-size: 13px; color: var(--brand-on-background-medium); padding-top: 4px; }
+@media (max-width: 720px) { .whyList { grid-template-columns: 1fr; } }
+
+/* ══ Bands: each home section gets its own full-width surface ══ */
+.band { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding: 112px 0; }
+.bandInner { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.bandTint { background: color-mix(in srgb, #B4532A 5%, var(--page-background)); border-top: 1px solid var(--neutral-alpha-weak); border-bottom: 1px solid var(--neutral-alpha-weak); }
+.bandDeep {
+  background: #15100c;
+  color: #f3ece4;
+  --page-background: #110c09;
+  --surface-background: #1d1611;
+  --neutral-on-background-strong: #f3ece4;
+  --neutral-on-background-medium: #d9cdbf;
+  --neutral-on-background-weak: #ad9e8f;
+  --neutral-alpha-weak: rgba(255, 240, 225, 0.08);
+  --neutral-alpha-medium: rgba(255, 240, 225, 0.14);
+  --neutral-alpha-strong: rgba(255, 240, 225, 0.26);
+  --brand-on-background-medium: #e2916a;
+  --brand-on-background-strong: #eea27c;
+  /* warm light falling from the top edge, part of the espresso surface */
+  background-image: linear-gradient(180deg, rgba(180, 83, 42, 0.10), transparent 320px);
+}
+.bandHead { display: grid; grid-template-columns: 80px 1fr auto; gap: 24px; align-items: start; margin-bottom: 48px; }
+.bandNum { font-family: var(--font-heading); font-size: 44px; line-height: 1; color: var(--brand-on-background-medium); }
+.bandEyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--brand-on-background-medium); }
+.bandTitle { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.02em; color: var(--neutral-on-background-strong); }
+.bandLead { margin: 14px 0 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--neutral-on-background-weak); }
+.bandLink { align-self: end; font-weight: 600; color: var(--brand-on-background-strong); text-decoration: underline; text-underline-offset: 4px; }
+.bandLink:hover { color: var(--neutral-on-background-strong); }
+
+/* Marquee */
+.marquee { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; border-top: 1px solid var(--neutral-alpha-weak); padding: 22px 0; }
+.marqueeTrack { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee:hover .marqueeTrack { animation-play-state: paused; }
+.marqueeItem { font-family: var(--font-heading); font-size: clamp(20px, 2.2vw, 28px); color: var(--neutral-on-background-weak); padding: 0 28px; white-space: nowrap; }
+.marqueeItem::after { content: "·"; margin-left: 56px; color: var(--brand-on-background-medium); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marqueeTrack { animation: none; } }
+
+/* Why list hover */
+.whyList li { transition: background-color .2s ease; }
+.whyList li:hover .whyNum { color: var(--neutral-on-background-strong); }
+
+@media (max-width: 768px) {
+  .band { padding: 72px 0; }
+  .bandInner { padding: 0 20px; }
+  .bandHead { grid-template-columns: 1fr; gap: 8px; margin-bottom: 32px; }
+  .bandNum { font-size: 32px; }
+}
+:global([data-theme="dark"]) .bandDeep { background-color: #241b14; --page-background: #17110d; --surface-background: #2a2018; }
+:global([data-theme="dark"]) .bandTint { background: color-mix(in srgb, #B4532A 7%, var(--page-background)); }
+
+/* ── Consistency pass: one heading weight, sentence-case labels, no gradient text ── */
+.featureHighlight, .featureTag, .statLabel { text-transform: none !important; letter-spacing: 0.01em !important; }
+.counter, .typewriter { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--brand-on-background-medium) !important; filter: none !important; }

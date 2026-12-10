@@ -5,3 +5,21 @@
         text-align: center;
     }
 }
+.top {
+    width: 100%;
+    max-width: min(1480px, 100%);
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 48px 16px 24px;
+    border-top: 1px solid var(--neutral-alpha-weak);
+}
+.brand { margin: 0 0 4px; font-family: var(--font-heading); font-size: 20px; color: var(--neutral-on-background-strong); }
+.muted { margin: 0; font-size: 14px; color: var(--neutral-on-background-weak); }
+.links { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: 14px; }
+
+.logoLight, .logoDark { display: block; height: 76px; width: auto; margin-bottom: 10px; }
+.logoDark { display: none; }
+:global([data-theme="dark"]) .logoLight { display: none; }
+:global([data-theme="dark"]) .logoDark { display: block; }

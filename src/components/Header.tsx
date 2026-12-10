@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 
@@ -97,18 +98,19 @@ export const Header = () => {
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton
-                  prefixIcon="home"
+                <Link
                   href="/"
-                  aria-label="Home"
-                  selected={pathname === "/"}
+                  aria-label="MakeWise home"
+                  className={styles.logoBtn}
+                  data-selected={pathname === "/" || undefined}
                   onClick={() => {
-                    if (typeof window !== "undefined") {
-                      window.scrollTo({ top: 0, behavior: "instant" });
-                      window.dispatchEvent(new CustomEvent("makewise:reset-hero"));
-                    }
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                    window.dispatchEvent(new CustomEvent("makewise:reset-hero"));
                   }}
-                />
+                >
+                  {/* biome-ignore lint/a11y/useAltText: decorative, the link has an aria-label */}
+                  <img src="/images/logo-icon-trim.png" alt="" width={26} height={18} />
+                </Link>
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
               {navItems.map(

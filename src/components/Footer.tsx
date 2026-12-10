@@ -9,7 +9,22 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Row as="footer" fillWidth padding="8" horizontal="center" s={{ direction: "column" }}>
+    <Row as="footer" fillWidth padding="8" horizontal="center" direction="column">
+      <nav className={styles.top} aria-label="Footer">
+        <div>
+          {/* biome-ignore lint/performance/noImgElement: two small static logos swapped by theme */}
+          <img className={styles.logoLight} src="/images/logo-light-trim.png" alt="MakeWise Digital Solutions" width={84} height={54} />
+          <img className={styles.logoDark} src="/images/logo-dark-trim.png" alt="MakeWise Digital Solutions" width={84} height={54} />
+          <p className={styles.muted}>Software, websites and resumes, built in Kerala, India.</p>
+        </div>
+        <ul className={styles.links}>
+          <li><SmartLink href="/services">Services and pricing</SmartLink></li>
+          <li><SmartLink href="/services#pos">Restaurant POS</SmartLink></li>
+          <li><SmartLink href="/services#dental">ClinicDesk</SmartLink></li>
+          <li><SmartLink href="/about">About</SmartLink></li>
+          <li><SmartLink href="https://wa.me/917012080365">WhatsApp +91 70120 80365</SmartLink></li>
+        </ul>
+      </nav>
       <Row
         className={styles.mobile}
         maxWidth="xl"
@@ -41,6 +56,10 @@ export const Footer = () => {
             makewisedigitalsolution@gmail.com
           </SmartLink>
         </Text>
+        <Row gap="16" vertical="center">
+          <SmartLink href="/privacy">Privacy</SmartLink>
+          <SmartLink href="/terms">Terms</SmartLink>
+        </Row>
         <Row gap="8">
           {social
             .filter((item) => item.essential)

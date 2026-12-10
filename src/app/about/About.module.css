@@ -82,7 +82,7 @@
 :global([data-theme="light"]) .techCard {
   background: rgba(255, 255, 255, 0.92);
   border-color: rgba(28, 25, 23, 0.08);
-  box-shadow: 0 4px 16px -2px rgba(28, 25, 23, 0.05);
+  box-shadow: none;
 }
 
 :global([data-theme="light"]) .ctaBanner {
@@ -92,7 +92,7 @@
     rgba(255, 255, 255, 0.95) 70%
   );
   border-color: rgba(234, 88, 12, 0.25);
-  box-shadow: 0 12px 36px -10px rgba(234, 88, 12, 0.15);
+  box-shadow: none;
 }
 
 /* ── Content Wrapper ──────────────────────────────────────── */
@@ -142,8 +142,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--neutral-on-background-strong);
-  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.15),
-              0 0 12px var(--brand-alpha-weak);
+  box-shadow: none;
 }
 
 .statusDotPulse {
@@ -157,7 +156,7 @@
   height: 8px;
   border-radius: 50%;
   background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  box-shadow: none;
 }
 
 .statusDotWave {
@@ -232,8 +231,8 @@
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  transition: color 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: none;
   border: 1px solid rgba(255, 255, 255, 0.15);
   text-align: center;
 }
@@ -250,7 +249,7 @@
 .btnPrimary:hover {
   background: #292524;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
 
 .btnPrimary:hover,
@@ -277,8 +276,8 @@
   text-decoration: none;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: all 0.22s ease;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: none;
   text-align: center;
 }
 
@@ -295,7 +294,7 @@
   background: #ffffff;
   border-color: #c2410c;
   transform: translateY(-1px);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
 }
 
 .btnSecondary:hover,
@@ -311,7 +310,7 @@
   background: #ffffff !important;
   color: #0c0a09 !important;
   border-color: rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.15) !important;
+  box-shadow: none;
 }
 
 :global([data-theme="dark"]) .btnPrimary,
@@ -325,7 +324,7 @@
 
 :global([data-theme="dark"]) .btnPrimary:hover {
   background: #e4e4e7 !important;
-  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25) !important;
+  box-shadow: none;
 }
 
 :global([data-theme="dark"]) .btnSecondary {
@@ -370,9 +369,9 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  box-shadow: 0 8px 32px -6px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 .studioIdCard::before {
@@ -388,7 +387,7 @@
 .studioIdCard:hover {
   border-color: var(--brand-alpha-medium);
   transform: translateY(-3px);
-  box-shadow: 0 16px 44px -8px var(--brand-alpha-weak);
+  box-shadow: none;
 }
 
 .studioAvatarRow {
@@ -404,7 +403,7 @@
   border-radius: 16px;
   padding: 2px;
   background: linear-gradient(135deg, var(--brand-on-background-strong, #ea580c), #eab308);
-  box-shadow: 0 0 16px var(--brand-alpha-weak);
+  box-shadow: none;
   flex-shrink: 0;
 }
 
@@ -485,8 +484,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -505,7 +504,7 @@
 .statCard:hover {
   transform: translateY(-4px);
   border-color: var(--brand-alpha-medium);
-  box-shadow: 0 12px 32px -4px var(--brand-alpha-weak, rgba(234, 88, 12, 0.2));
+  box-shadow: none;
 }
 
 .statCard:hover::before {
@@ -558,13 +557,13 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.1);
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: none;
 }
 
 .bentoCard:hover {
   border-color: var(--brand-alpha-medium);
-  box-shadow: 0 14px 40px -8px var(--brand-alpha-weak);
+  box-shadow: none;
 }
 
 .cardEyebrow {
@@ -695,14 +694,14 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: none;
 }
 
 .featureCard:hover {
   transform: translateY(-4px);
   border-color: var(--brand-alpha-medium);
-  box-shadow: 0 16px 40px -8px var(--brand-alpha-weak);
+  box-shadow: none;
 }
 
 .featureHeader {
@@ -799,14 +798,14 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: none;
 }
 
 .techCard:hover {
   transform: translateY(-3px);
   border-color: var(--brand-alpha-medium);
-  box-shadow: 0 14px 36px -6px var(--brand-alpha-weak);
+  box-shadow: none;
 }
 
 .techCategoryTitle {
@@ -845,7 +844,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--neutral-on-background-strong);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .techChip:hover {
@@ -875,7 +874,7 @@
   align-items: center;
   text-align: center;
   gap: 1.5rem;
-  box-shadow: 0 20px 60px -15px var(--brand-alpha-weak, rgba(234, 88, 12, 0.3));
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -966,3 +965,38 @@
     width: 100%;
   }
 }
+
+/* ── Editorial sections (replace card grids) ── */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--neutral-alpha-medium); border-bottom: 1px solid var(--neutral-alpha-weak); }
+.facts > div { padding: 24px 24px 24px 0; }
+.facts > div + div { padding-left: 24px; border-left: 1px solid var(--neutral-alpha-weak); }
+.facts dt { font-size: 13px; color: var(--neutral-on-background-weak); margin-bottom: 6px; }
+.facts dd { margin: 0; font-family: var(--font-heading); font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+.split { display: grid; grid-template-columns: 4fr 7fr; gap: 48px; align-items: start; }
+.process { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--neutral-alpha-medium); }
+.process li { display: grid; grid-template-columns: 88px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--neutral-alpha-weak); }
+.process h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+.process p { margin: 0; color: var(--neutral-on-background-weak); line-height: 1.6; }
+.when { font-family: var(--font-code); font-size: 13px; color: var(--brand-on-background-medium); padding-top: 3px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+.compare th, .compare td { text-align: left; padding: 16px 12px 16px 0; border-bottom: 1px solid var(--neutral-alpha-weak); vertical-align: top; }
+.compare thead th { font-size: 13px; font-weight: 500; color: var(--neutral-on-background-weak); border-bottom-color: var(--neutral-alpha-medium); }
+.compare tbody th { font-weight: 500; color: var(--neutral-on-background-weak); width: 30%; }
+.compare td:last-child { color: var(--neutral-on-background-strong); font-weight: 600; }
+.compare td:nth-child(2) { color: var(--neutral-on-background-weak); }
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 20px; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(n+3) { border-top: 1px solid var(--neutral-alpha-weak); }
+}
+
+/* ── Consistency pass: one heading weight, sentence-case labels, no gradient text ── */
+.ctaHeading, .mainHeading, .sectionTitle { font-weight: 500 !important; }
+.cardEyebrow, .featurePill, .sectionEyebrow, .statusPill { text-transform: none !important; letter-spacing: 0.01em !important; }
+.gradientText, .statNumber { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--brand-on-background-medium) !important; filter: none !important; }
+.heroActions { justify-content: flex-start !important; }
+.btnPrimary, .btnSecondary { border-radius: 8px !important; box-shadow: none; }
+.gradientText { color: #d0703f !important; }
+:global([data-theme="light"]) .gradientText { color: #a3461f !important; }
+.ctaBanner, :global([data-theme="light"]) .ctaBanner { background: var(--surface-background) !important; }

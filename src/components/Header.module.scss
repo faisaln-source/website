@@ -20,3 +20,15 @@
         bottom: 0;
     }
 }
+.logoBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 999px;
+    transition: background-color 0.15s ease;
+    &:hover, &[data-selected] { background: var(--neutral-alpha-weak); }
+    &:focus-visible { outline: 2px solid #b4532a; outline-offset: 2px; }
+    img { display: block; height: 18px; width: auto; }
+}
