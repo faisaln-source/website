@@ -215,7 +215,7 @@ export default function About() {
         {/* ── 5. TECH STACK & ARCHITECTURE ── */}
         <section aria-label="Architecture">
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Architecture</span>
+            <span className={styles.sectionEyebrow}>Our tools</span>
             <h2 className={styles.sectionTitle}>
               What your software is built with
             </h2>
