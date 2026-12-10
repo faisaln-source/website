@@ -1,20 +1,12 @@
 "use client";
 
-import {
-  Heading,
-  Text,
-  Button,
-  RevealFx,
-  Column,
-  Row,
-  Line,
-  Icon,
-} from "@once-ui-system/core";
-import { useState } from "react";
+import { Text, Column } from "@once-ui-system/core";
 import styles from "./home.module.css";
 import ContactWithGlobe from "@/components/ui/contact-with-globe";
 import SwatchAccordion, { SwatchItem } from "@/components/ui/swatch-accordion";
 import { HeroSection } from "@/components";
+import { Showcase } from "@/components/Showcase";
+import { RevealObserver } from "@/components/RevealObserver";
 
 // ── Swatch Accordion Services Data ────────────────────────────────────────────
 const SWATCH_SERVICES: SwatchItem[] = [
@@ -22,7 +14,7 @@ const SWATCH_SERVICES: SwatchItem[] = [
     title: "ATS Resume",
     description: "Keyword-optimized resumes designed to pass employer ATS filters and impress recruiters. Includes a targeted cover letter and editable DOCX plus clean PDF files.",
     tags: ["ATS-tested", "24–48h delivery", "From ₹250"],
-    color: "#D97736",
+    color: "#B4532A",
     focus: 50,
     button: "Order ATS Resume",
     link: "https://wa.me/917012080365?text=Hi%20MakeWise%2C%20I%27d%20like%20to%20order%20an%20ATS%20resume!",
@@ -36,7 +28,7 @@ const SWATCH_SERVICES: SwatchItem[] = [
     title: "Portfolio Website",
     description: "Fast, polished showcase websites for software engineers, designers, and creatives, with interactive project demos and GitHub tech badges.",
     tags: ["Interactive demos", "From ₹1,500"],
-    color: "#8B5CF6",
+    color: "#B4532A",
     focus: 50,
     button: "Get a Quote",
     link: "https://wa.me/917012080365?text=Hi%20MakeWise%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20Portfolio%20Website!",
@@ -49,8 +41,8 @@ const SWATCH_SERVICES: SwatchItem[] = [
   {
     title: "Web Application",
     description: "Scalable full-stack SaaS MVPs, client portals, custom dashboards, and booking tools built with React, Next.js, and Supabase. Full source code handoff.",
-    tags: ["Next.js and Supabase", "Auth and roles", "Custom APIs", "From ₹5,000"],
-    color: "#3B82F6",
+    tags: ["Next.js and Supabase", "Auth and roles", "Custom APIs", "From ₹7,000"],
+    color: "#B4532A",
     focus: 50,
     button: "Get a Quote",
     link: "https://wa.me/917012080365?text=Hi%20MakeWise%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20Web%20Application!",
@@ -62,9 +54,9 @@ const SWATCH_SERVICES: SwatchItem[] = [
   },
   {
     title: "POS and Billing Software",
-    description: "Production-ready point-of-sale billing and inventory software, custom-built for retail shops, restaurants, and pharmacies.",
-    tags: ["Offline-capable", "GST invoices", "From ₹8,000"],
-    color: "#EF4444",
+    description: "Billing for shops and restaurants. The restaurant package links counter, kitchen, an owner dashboard and an online ordering website.",
+    tags: ["Kitchen tickets", "Owner dashboard", "Restaurant package ₹20,000"],
+    color: "#B4532A",
     focus: 50,
     button: "Get a Quote",
     link: "https://wa.me/917012080365?text=Hi%20MakeWise%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20POS%20and%20Billing%20Software!",
@@ -75,10 +67,32 @@ const SWATCH_SERVICES: SwatchItem[] = [
     },
   },
   {
+    title: "ClinicDesk Dental Software",
+    description: "A Windows app for dental clinics: patient records, tooth charts, doctor schedules, consultations and billing. Works offline and installs in 3 working days.",
+    tags: ["Works offline", "₹8,500/year or ₹15,000 lifetime"],
+    color: "#B4532A",
+    focus: 50,
+    button: "Get a Quote",
+    link: "https://wa.me/917012080365?text=Hi%20MakeWise%2C%20I%27d%20like%20a%20quote%20for%20Dental%20Clinic%20Software!",
+    newTab: true,
+    image: { src: "/images/services/07-dental.jpg", alt: "Dental clinic appointment and tooth chart screen" },
+  },
+  {
+    title: "Custom Software",
+    description: "Internal tools built around how your team already works: inventory, staff rosters, order tracking, reports. You describe the process, we build the software.",
+    tags: ["Scoped with you", "Full source code", "Quoted per project"],
+    color: "#B4532A",
+    focus: 50,
+    button: "Discuss your idea",
+    link: "https://wa.me/917012080365?text=Hi%20MakeWise%2C%20I%20need%20custom%20software%20for%20my%20business!",
+    newTab: true,
+    image: { src: "/images/services/08-custom.jpg", alt: "Custom orders and stock management dashboard" },
+  },
+  {
     title: "Business Website",
     description: "Lead-generating, SEO-optimized multi-page websites and online stores that build trust, rank on Google, and turn visitors into customers.",
-    tags: ["Technical SEO", "WhatsApp leads", "Core Web Vitals", "From ₹3,000"],
-    color: "#10B981",
+    tags: ["Up to 5 pages", "7–10 days", "From ₹7,000"],
+    color: "#B4532A",
     focus: 50,
     button: "Get a Quote",
     link: "https://wa.me/917012080365?text=Hi%20MakeWise%2C%20I%20have%20a%20business%20website%20project!",
@@ -90,9 +104,10 @@ const SWATCH_SERVICES: SwatchItem[] = [
   },
 ];
 
+const MARQUEE = ["Restaurant POS", "ClinicDesk dental software", "Business websites", "Web applications", "Custom software", "Portfolio websites", "ATS resumes"];
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function HomeClient() {
-  const [hoveredFeature, setHoveredFeature] = useState<string | null>(null);
 
   return (
     <Column fillWidth maxWidth="xl" gap="0" paddingY="0" horizontal="center" style={{ maxWidth: "min(1480px, 100%)" }}>
@@ -100,110 +115,102 @@ export default function HomeClient() {
       {/* ── HERO CURTAIN SECTION ── */}
       <HeroSection />
 
+      <RevealObserver />
+
       {/* ── STAGE / REVEALED WEBSITE CONTENT ── */}
       <div className={styles.stageContainer} id="services">
 
-        {/* ── SERVICES SWATCH ACCORDION ── */}
-        <RevealFx translateY="16" delay={200} fillWidth>
-          <Column fillWidth gap="16">
-            <Row fillWidth horizontal="between" vertical="center" wrap gap="16">
-              <Column gap="2">
-                <Text variant="label-strong-s" onBackground="brand-medium">WHAT WE BUILD</Text>
-                <Heading as="h2" variant="display-strong-xs">Services and Digital Solutions</Heading>
-              </Column>
-              <Button
-                href="/services"
-                variant="tertiary"
-                size="s"
-                arrowIcon
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.scrollTo({ top: 0, behavior: "instant" });
-                  }
-                }}
-              >
-                See all services
-              </Button>
-            </Row>
+        {/* Moving strip of what we make */}
+        <div className={styles.marquee} aria-hidden="true">
+          <div className={styles.marqueeTrack}>
+            {[0, 1].map((k) => (
+              <span key={k}>
+                {MARQUEE.map((m) => (
+                  <span key={m} className={styles.marqueeItem}>{m}</span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
 
-            <SwatchAccordion
-              items={SWATCH_SERVICES}
-              openItem={1}
-              trigger="hover"
-              scrim={true}
-              radius="20px"
-              textColor="#FFFFFF"
-              buttonColor="#FFFFFF"
-              buttonTextColor="#141414"
-              className={styles.accordionContainer}
-              style={{ width: "100%", height: "520px", minHeight: "480px" }}
-            />
-          </Column>
-        </RevealFx>
-
-        <Line />
-
-        {/* ── WHY MAKEWISE SECTION ── */}
-        <RevealFx translateY="16" delay={200} fillWidth>
-          <Column fillWidth gap="24">
-            <Column gap="4">
-              <Text variant="label-strong-s" onBackground="brand-medium">THE MAKEWISE ADVANTAGE</Text>
-              <Heading as="h2" variant="display-strong-xs">Why choose MakeWise</Heading>
-            </Column>
-
-            <div className={styles.featureGrid}>
-              {[
-                {
-                  icon: "person",
-                  title: "No middlemen",
-                  tag: "Direct developer access",
-                  desc: "Direct developer access. You talk to the person writing your code. No account managers, no overhead.",
-                },
-                {
-                  icon: "check",
-                  title: "Always upfront",
-                  tag: "Transparent pricing",
-                  desc: "Transparent pricing. Every service has a published starting price, and the scope is agreed before work begins.",
-                },
-                {
-                  icon: "time",
-                  title: "3–10 day delivery",
-                  tag: "Fast turnaround",
-                  desc: "Fast turnaround. Most projects ship in 3–10 days and resumes in 24–48 hours.",
-                },
-                {
-                  icon: "download",
-                  title: "100% yours",
-                  tag: "Full source code handoff",
-                  desc: "Full source code handoff. Source files, deploy configs, and credentials are handed over. No vendor lock-in.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className={`${styles.featureCard} ${hoveredFeature === item.title ? styles.featureCardHovered : ""}`}
-                  onMouseEnter={() => setHoveredFeature(item.title)}
-                  onMouseLeave={() => setHoveredFeature(null)}
-                >
-                  <div className={styles.featureCardInner}>
-                    <Row gap="12" vertical="center" marginBottom="16">
-                      <div className={styles.featureIconBox}>
-                        <Icon name={item.icon as any} size="s" onBackground="brand-weak" />
-                      </div>
-                      <span className={styles.featureTag}>{item.tag}</span>
-                    </Row>
-                    <Text variant="label-strong-l" as="p" marginBottom="8">{item.title}</Text>
-                    <Text variant="body-default-s" onBackground="neutral-weak">{item.desc}</Text>
-                  </div>
-                </div>
-              ))}
+        {/* ── 01 WHAT WE BUILD ── */}
+        <section className={`${styles.band} ${styles.bandTint}`} aria-labelledby="build-title">
+          <div className={styles.bandInner}>
+            <header className={styles.bandHead} data-reveal>
+              <span className={styles.bandNum}>01</span>
+              <div>
+                <p className={styles.bandEyebrow}>What we build</p>
+                <h2 id="build-title" className={styles.bandTitle}>Seven ways we help a business grow</h2>
+              </div>
+              <a href="/services" className={styles.bandLink}>Compare prices</a>
+            </header>
+            <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+              <SwatchAccordion
+                items={SWATCH_SERVICES}
+                openItem={1}
+                trigger="hover"
+                scrim={true}
+                radius="14px"
+                textColor="#FFFFFF"
+                buttonColor="#FFFFFF"
+                buttonTextColor="#141414"
+                className={styles.accordionContainer}
+                style={{ width: "100%", height: "520px", minHeight: "480px" }}
+              />
             </div>
-          </Column>
-        </RevealFx>
+          </div>
+        </section>
 
-        <Line />
+        {/* ── 02 SELECTED WORK ── */}
+        <section id="work" className={`${styles.band} ${styles.bandDeep}`} aria-labelledby="work-title">
+          <div className={styles.bandInner}>
+            <header className={styles.bandHead} data-reveal>
+              <span className={styles.bandNum}>02</span>
+              <div>
+                <p className={styles.bandEyebrow}>Selected work</p>
+                <h2 id="work-title" className={styles.bandTitle}>Our products, up close</h2>
+                <p className={styles.bandLead}>
+                  ClinicDesk runs at Align Dental Clinic, with 3 more clinics on order. Our POS runs at
+                  Ponnus Family Restaurant. Click around: the screens below work with sample data.
+                </p>
+              </div>
+            </header>
+            <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+              <Showcase />
+            </div>
+          </div>
+        </section>
+
+        {/* ── 03 WHY MAKEWISE ── */}
+        <section className={styles.band} aria-labelledby="why-title">
+          <div className={styles.bandInner}>
+            <header className={styles.bandHead} data-reveal>
+              <span className={styles.bandNum}>03</span>
+              <div>
+                <p className={styles.bandEyebrow}>The MakeWise advantage</p>
+                <h2 id="why-title" className={styles.bandTitle}>Why clients choose MakeWise</h2>
+              </div>
+            </header>
+            <ol className={styles.whyList}>
+              {[
+                ["You talk to the developer", "The person writing your code answers your messages. No account managers in between."],
+                ["Price agreed before work starts", "Every service has a published starting price, and the scope is written down before we begin."],
+                ["Most projects ship in 3 to 10 days", "Resumes take 24 to 48 hours. ClinicDesk installs in 3 working days."],
+                ["The code is yours", "Source files, deploy configs and credentials are handed over at the end. No lock-in."],
+              ].map(([t, d], i) => (
+                <li key={t} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
+                  <span className={styles.whyNum}>0{i + 1}</span>
+                  <Text variant="heading-strong-m" as="h3">{t}</Text>
+                  <Text variant="body-default-m" onBackground="neutral-weak">{d}</Text>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
         {/* ── CONTACT WITH GLOBE ── */}
         <section
+          id="contact"
           style={{
             width: "100vw",
             marginLeft: "calc(50% - 50vw)",

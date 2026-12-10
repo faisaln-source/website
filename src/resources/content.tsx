@@ -61,7 +61,7 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: "MakeWise Digital Solutions — High-Impact Digital Products",
+  title: "MakeWise Digital Solutions | POS, Clinic Software and Websites",
   description:
     "MakeWise builds fast websites, scalable web apps, POS software, and ATS-optimized resumes and portfolios, with direct developer access and agency-level quality.",
   headline: (
@@ -75,7 +75,7 @@ const home: Home = {
     display: true,
     title: (
       <>
-        <strong>MakeWise</strong> — Direct developer access. Transparent pricing.
+        <strong>MakeWise</strong>: direct developer access. Transparent pricing.
       </>
     ),
     href: "/services",
@@ -91,7 +91,7 @@ const home: Home = {
 const about: About = {
   path: "/about",
   label: "About",
-  title: "About — MakeWise Digital Solutions",
+  title: "About | MakeWise Digital Solutions",
   description:
     "MakeWise is a direct-to-developer digital studio delivering websites, web apps, POS software, and resumes, built on direct collaboration.",
   tableOfContent: {
@@ -148,7 +148,7 @@ const about: About = {
       },
       {
         company: "Business Websites",
-        timeframe: "₹3,000 – ₹12,999 · Delivered in 5–10 days",
+        timeframe: "From ₹7,000 · Delivered in 7–10 working days",
         role: "Lead-generating, SEO-optimized websites for your business",
         achievements: [
           <>Multi-page sites with contact forms, WhatsApp integration, and Google Maps.</>,
@@ -159,7 +159,7 @@ const about: About = {
       },
       {
         company: "Web Applications",
-        timeframe: "₹5,000+ · Timeline scoped per project",
+        timeframe: "From ₹7,000 · From 1 week",
         role: "Full-stack custom web apps built to scale",
         achievements: [
           <>Custom dashboards, booking systems, admin panels, and SaaS tools.</>,
@@ -170,11 +170,11 @@ const about: About = {
       },
       {
         company: "POS & Billing Software",
-        timeframe: "₹8,000+ · Timeline scoped per project",
+        timeframe: "From ₹8,000 · Restaurant package ₹20,000",
         role: "Offline-capable billing software for retail & restaurants",
         achievements: [
           <>Barcode scanning, inventory management, and GST invoice generation.</>,
-          <>Works offline — critical for areas with unreliable internet connectivity.</>,
+          <>Works offline, which matters in areas with unreliable internet connectivity.</>,
           <>Custom built for your business type: retail, restaurant, pharmacy, and more.</>,
         ],
         images: [],
@@ -189,8 +189,8 @@ const about: About = {
         name: "Direct Developer Access",
         description: (
           <>
-            You talk directly to the person writing your code — no account managers, no overhead, no
-            surprises. WhatsApp, email, or a call — anytime.
+            You talk directly to the person writing your code. No account managers, no overhead, no
+            surprises. WhatsApp, email or a call, any time.
           </>
         ),
       },
@@ -198,7 +198,7 @@ const about: About = {
         name: "Transparent Pricing",
         description: (
           <>
-            Every service has published starting prices. No hidden fees, no scope creep — you see
+            Every service has published starting prices. No hidden fees, no scope creep. You see
             the cost before we start.
           </>
         ),
@@ -216,7 +216,7 @@ const about: About = {
         name: "Full Source Code Handoff",
         description: (
           <>
-            You own everything. All source files, deploy configs, and credentials are handed over —
+            You own everything. All source files, deploy configs, and credentials are handed over,
             no vendor lock-in, ever.
           </>
         ),
@@ -231,7 +231,7 @@ const about: About = {
         title: "Frontend",
         description: (
           <>
-            React, Next.js, TypeScript, Vanilla CSS — fast, accessible, and pixel-perfect on every
+            React, Next.js, TypeScript, Vanilla CSS: fast, accessible, and pixel-perfect on every
             device.
           </>
         ),
@@ -247,7 +247,7 @@ const about: About = {
         title: "Backend & Database",
         description: (
           <>
-            Node.js, Supabase, PostgreSQL, Firebase — reliable backends and real-time databases
+            Node.js, Supabase, PostgreSQL, Firebase: reliable backends and real-time databases
             built for production.
           </>
         ),
@@ -273,7 +273,7 @@ const blog: Blog = {
 const work: Work = {
   path: "/services",
   label: "Services",
-  title: "Services & Pricing — MakeWise Digital Solutions",
+  title: "Services and Pricing | MakeWise Digital Solutions",
   description:
     "Explore MakeWise services and pricing, from ATS resumes to full-stack web apps and POS software.",
 };
@@ -281,7 +281,7 @@ const work: Work = {
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
-  title: "Gallery — MakeWise",
+  title: "Gallery | MakeWise",
   description: "Selected work and project screenshots.",
   images: [
     {

@@ -461,36 +461,6 @@ function GlobeWireframe({
   );
 }
 
-// â”€â”€ Dotted separator â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-const FormDots = React.forwardRef<
-  React.ComponentRef<typeof SeparatorPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>
->(({ className, orientation = "horizontal", decorative = true, ...props }, ref) => {
-  const isHorizontal = orientation === "horizontal";
-  return (
-    <SeparatorPrimitive.Root
-      ref={ref}
-      decorative={decorative}
-      orientation={orientation}
-      className={cn("shrink-0 flex items-center justify-center overflow-hidden", isHorizontal ? "w-full" : "h-full", className)}
-      {...props}
-    >
-      <div className={cn("relative", isHorizontal ? "w-full h-4" : "h-full w-4")}>
-        <div
-          className={cn("absolute inset-0 bg-repeat", "text-neutral-400 dark:text-white/20")}
-          style={{
-            backgroundImage: "radial-gradient(circle, currentColor 0.8px, transparent 0.8px)",
-            backgroundSize: isHorizontal ? "6px 100%" : "100% 6px",
-            maskImage: isHorizontal
-              ? "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)"
-              : "linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)",
-          }}
-        />
-      </div>
-    </SeparatorPrimitive.Root>
-  );
-});
-FormDots.displayName = "FormDots";
 
 // â”€â”€ Main component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 interface ContactWithGlobeProps {
@@ -530,17 +500,15 @@ export default function ContactWithGlobe({
           <motion.div
             initial={{ opacity: 0, y: -12 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.8, ease: smoothEase }}
-            className="inline-flex items-center px-4 py-1.5 rounded-full"
-            style={{ background: "var(--brand-alpha-weak)", border: "1px solid var(--brand-alpha-medium)" }}
           >
-            <span className="text-sm font-medium" style={{ color: "var(--brand-on-background-medium)" }}>{subtitle}</span>
+            <span className="text-sm font-semibold" style={{ color: "var(--brand-on-background-medium)" }}>{subtitle}</span>
           </motion.div>
 
           <motion.h2
             initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.15, ease: smoothEase }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold"
-            style={{ color: "var(--neutral-on-background-strong)" }}
+            className="text-4xl md:text-5xl lg:text-6xl"
+            style={{ color: "var(--neutral-on-background-strong)", fontFamily: "var(--font-heading)", fontWeight: 500, letterSpacing: "-0.02em" }}
           >
             {title}
           </motion.h2>
@@ -595,7 +563,7 @@ export default function ContactWithGlobe({
                   style={{ color: "var(--neutral-on-background-weak)" }}
                 >
                   <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200"
                     style={{
                       background: "var(--neutral-alpha-weak)",
                       border: "1px solid var(--neutral-border-medium)",
@@ -644,16 +612,16 @@ export default function ContactWithGlobe({
               </p>
             </div>
 
-            <FormDots />
+            <div style={{ borderTop: "1px solid var(--neutral-alpha-weak)" }} />
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
-                  <label className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--neutral-on-background-weak)" }}>Your Name</label>
+                  <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Your name</label>
                   <input
                     type="text" required placeholder="e.g. Arjun Kumar"
                     value={formState.name} onChange={e => setFormState(s => ({ ...s, name: e.target.value }))}
-                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-all duration-200"
+                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-colors duration-200"
                     style={{
                       background: "var(--surface-background)",
                       border: "1px solid var(--neutral-border-medium)",
@@ -662,10 +630,10 @@ export default function ContactWithGlobe({
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--neutral-on-background-weak)" }}>Service Needed</label>
+                  <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Service needed</label>
                   <select
                     value={formState.service} onChange={e => setFormState(s => ({ ...s, service: e.target.value }))}
-                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-all duration-200"
+                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-colors duration-200"
                     style={{
                       background: "var(--surface-background)",
                       border: "1px solid var(--neutral-border-medium)",
@@ -678,17 +646,20 @@ export default function ContactWithGlobe({
                     <option>Business Website</option>
                     <option>Web Application</option>
                     <option>POS and Billing Software</option>
+                    <option>Restaurant POS Package</option>
+                    <option>ClinicDesk Dental Software</option>
+                    <option>Custom Software</option>
                     <option>Other</option>
                   </select>
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--neutral-on-background-weak)" }}>Email Address</label>
+                <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Email address</label>
                 <input
                   type="email" required placeholder="you@example.com"
                   value={formState.email} onChange={e => setFormState(s => ({ ...s, email: e.target.value }))}
-                  className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-all duration-200"
+                  className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-colors duration-200"
                   style={{
                     background: "var(--neutral-alpha-weak)",
                     border: "1px solid var(--neutral-border-medium)",
@@ -698,12 +669,12 @@ export default function ContactWithGlobe({
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--neutral-on-background-weak)" }}>Project Details</label>
+                <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Project details</label>
                 <textarea
                   required rows={4}
                   placeholder="Describe your project: what you need, your timeline, and your budget range."
                   value={formState.message} onChange={e => setFormState(s => ({ ...s, message: e.target.value }))}
-                  className="w-full rounded-xl px-4 py-3 text-sm resize-none outline-none transition-all duration-200"
+                  className="w-full rounded-xl px-4 py-3 text-sm resize-none outline-none transition-colors duration-200"
                   style={{
                     background: "var(--neutral-alpha-weak)",
                     border: "1px solid var(--neutral-border-medium)",
@@ -712,7 +683,7 @@ export default function ContactWithGlobe({
                 />
               </div>
 
-              <div className="flex justify-center w-full pt-2">
+              <div className="flex justify-start w-full pt-2">
                 <Button
                   id="contact-submit"
                   type="submit"
@@ -720,7 +691,7 @@ export default function ContactWithGlobe({
                   size="l"
                   arrowIcon
                 >
-                  {submitted ? "✓ Email opened!" : "Send message"}
+                  {submitted ? "Email app opened" : "Send message"}
                 </Button>
               </div>
             </form>

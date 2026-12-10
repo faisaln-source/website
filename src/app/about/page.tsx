@@ -23,72 +23,26 @@ export async function generateMetadata() {
 const STATS = [
   {
     number: "3–10 days",
-    label: "Fast delivery",
+    label: "Typical delivery",
     subtext: "Most sites ship in 3–10 days; resumes in 24–48 hours.",
   },
   {
     number: "100%",
-    label: "Source ownership",
+    label: "Code you own",
     subtext: "Full GitHub repo, deploy configs, and credentials handed over.",
   },
   {
-    number: "₹250+",
-    label: "Transparent pricing",
+    number: "₹250",
+    label: "Prices start at",
     subtext: "Published starting prices with no hidden fees.",
   },
   {
     number: "Zero",
-    label: "Middleman markup",
+    label: "Middlemen",
     subtext: "You work directly with the engineer writing your code.",
   },
 ];
 
-const FEATURES = [
-  {
-    iconName: "person" as const,
-    badge: "Zero friction",
-    title: "Direct developer access",
-    desc: "You talk directly to the software engineer writing your code, with no non-technical middle layers and fewer misunderstandings.",
-    checklist: [
-      "Direct WhatsApp, email, and phone communication",
-      "Quick technical answers and scoping",
-      "Real-time feedback and direct revision rounds",
-    ],
-  },
-  {
-    iconName: "check" as const,
-    badge: "Upfront",
-    title: "Transparent, honest pricing",
-    desc: "Every service has a published starting price from ₹250. You approve the exact scope, timeline, and deliverables before kickoff.",
-    checklist: [
-      "Published starting rates for every service",
-      "No monthly retainers or hidden fees",
-      "Itemized project milestones and clear agreements",
-    ],
-  },
-  {
-    iconName: "rocket" as const,
-    badge: "Fast delivery",
-    title: "Rapid turnaround",
-    desc: "Without agency layers, projects move from first conversation to live deployment in days rather than months.",
-    checklist: [
-      "ATS resumes delivered within 24–48 hours",
-      "Portfolio and business websites live in 3–10 days",
-      "Deadlines respected, with proactive updates",
-    ],
-  },
-  {
-    iconName: "code" as const,
-    badge: "No lock-in",
-    title: "Full source code handoff",
-    desc: "You own everything that is built. GitHub repositories, production environment variables, and deployment credentials are fully transferred to you.",
-    checklist: [
-      "Full source code and design copyright",
-      "Vercel, Netlify, or custom cloud deploy handoff",
-      "Clear, maintainable documentation",
-    ],
-  },
-];
 
 const TECH_CATEGORIES = [
   {
@@ -137,11 +91,6 @@ export default function About() {
         }}
       />
 
-      {/* ── Ambient Background Lighting ── */}
-      <div className={styles.ambientBackground} aria-hidden="true">
-        <div className={styles.topGlowOrb} />
-        <div className={styles.gridPattern} />
-      </div>
 
       <div className={styles.contentWrapper}>
         {/* ── 1. HERO HEADER WITH MAKEWISE PROFILE CARD ── */}
@@ -202,127 +151,65 @@ export default function About() {
           </RevealFx>
         </section>
 
-        {/* ── 2. STATS & CREDIBILITY STRIP ── */}
-        <RevealFx translateY="16" delay={200}>
-          <section className={styles.statsGrid} aria-label="Key Performance Metrics">
-            {STATS.map((stat, idx) => (
-              <div key={idx} className={styles.statCard}>
-                <div className={styles.statNumber}>{stat.number}</div>
-                <div className={styles.statLabel}>{stat.label}</div>
-                <div className={styles.statSubtext}>{stat.subtext}</div>
-              </div>
-            ))}
-          </section>
-        </RevealFx>
-
-        {/* ── 3. STORY & THE ANTI-AGENCY MODEL (BENTO DUAL) ── */}
-        <RevealFx translateY="16" delay={200}>
-          <section className={styles.bentoDualSection} aria-label="Our Philosophy">
-            {/* Left Card: The MakeWise philosophy */}
-            <div className={styles.bentoCard}>
-              <div className={styles.cardEyebrow}>
-                <span>✦</span>
-                <span>The MakeWise philosophy</span>
-              </div>
-              <h2 className={styles.cardTitle}>
-                Craftsmanship over bureaucracy.
-              </h2>
-              <p className={styles.cardParagraph}>
-                Many traditional agencies spend a large share of client budgets on account
-                executives, sales teams, and project coordinators who mainly pass requests
-                back and forth.
-              </p>
-              <p className={styles.cardParagraph}>
-                MakeWise runs a leaner, more transparent model: you speak directly with
-                the developer writing the code. The focus is ATS-friendly resumes,
-                modern portfolio sites, high-converting business websites, custom web
-                apps, and offline-first POS systems.
-              </p>
+        {/* ── 2. FACTS ── */}
+        <dl className={styles.facts}>
+          {STATS.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.number}</dd>
             </div>
+          ))}
+        </dl>
 
-            {/* Right Card: Comparison Box */}
-            <div className={styles.bentoCard}>
-              <div className={styles.cardEyebrow}>
-                <span>⚡</span>
-                <span>The MakeWise Model</span>
-              </div>
-              <h2 className={styles.cardTitle}>
-                Traditional agency vs. MakeWise
-              </h2>
-              <div className={styles.comparisonBox}>
-                <div className={`${styles.comparisonRow} ${styles.comparisonBad}`}>
-                  <span className={styles.comparisonIconBad}>✕</span>
-                  <span>
-                    <strong>Traditional agencies:</strong> High markups for middle management,
-                    slow turnaround, and unclear hourly billing.
-                  </span>
-                </div>
-                <div className={`${styles.comparisonRow} ${styles.comparisonGood}`}>
-                  <span className={styles.comparisonIconGood}>✓</span>
-                  <span>
-                    <strong>The MakeWise model:</strong> One-on-one developer access, fixed
-                    and transparent pricing from ₹250, and delivery in 3–10 days.
-                  </span>
-                </div>
-                <div className={`${styles.comparisonRow} ${styles.comparisonBad}`}>
-                  <span className={styles.comparisonIconBad}>✕</span>
-                  <span>
-                    <strong>Vendor lock-in:</strong> Proprietary builders or retained
-                    codebases that keep your website tied to the agency.
-                  </span>
-                </div>
-                <div className={`${styles.comparisonRow} ${styles.comparisonGood}`}>
-                  <span className={styles.comparisonIconGood}>✓</span>
-                  <span>
-                    <strong>Full ownership:</strong> Complete GitHub repo, deploy config,
-                    and production credentials handed over at launch.
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
-        </RevealFx>
-
-        {/* ── 4. WHY MAKEWISE (4-FEATURE BENTO) ── */}
-        <section aria-label="Core Advantages">
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Core advantages</span>
-            <h2 className={styles.sectionTitle}>
-              Engineered for speed, clarity, and control
+        {/* ── 3. HOW A PROJECT RUNS ── */}
+        <section aria-labelledby="process-title" className={styles.split}>
+          <div>
+            <span className={styles.sectionEyebrow}>How a project runs</span>
+            <h2 id="process-title" className={styles.sectionTitle} style={{ textAlign: "left" }}>
+              From first message to handover
             </h2>
-            <p className={styles.sectionSubtitle}>
-              Every project gets careful engineering and direct personal accountability.
-            </p>
           </div>
+          <ol className={styles.process}>
+            {[
+              ["Day 0", "You message on WhatsApp", "Describe what you need. You get questions back, not a sales pitch."],
+              ["Day 1", "Written scope and price", "Pages, features, timeline and cost in one document. Work starts only after you agree."],
+              ["Build", "Progress you can see", "A live preview link updates as the work moves. Feedback goes straight to the developer."],
+              ["Launch", "Handover", "Source code, logins and deploy settings are transferred to you, with a short walkthrough."],
+            ].map(([when, t, d]) => (
+              <li key={t}>
+                <span className={styles.when}>{when}</span>
+                <div>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <div style={{ marginTop: "2rem" }}>
-            <RevealFx translateY="16" delay={200}>
-              <div className={styles.featuresGrid}>
-                {FEATURES.map((feature, idx) => (
-                  <div key={idx} className={styles.featureCard}>
-                    <div className={styles.featureHeader}>
-                      <div className={styles.featureIconBadge}>
-                        <Icon name={feature.iconName} size="m" />
-                      </div>
-                      <span className={styles.featurePill}>{feature.badge}</span>
-                    </div>
-
-                    <h3 className={styles.featureTitle}>{feature.title}</h3>
-                    <p className={styles.featureDesc}>{feature.desc}</p>
-
-                    <div className={styles.checklist}>
-                      {feature.checklist.map((item, itemIdx) => (
-                        <div key={itemIdx} className={styles.checklistItem}>
-                          <span className={styles.checkBullet}>✓</span>
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </RevealFx>
+        {/* ── 4. AGENCY VS MAKEWISE ── */}
+        <section aria-labelledby="compare-title" className={styles.split}>
+          <div>
+            <span className={styles.sectionEyebrow}>The difference</span>
+            <h2 id="compare-title" className={styles.sectionTitle} style={{ textAlign: "left" }}>
+              Why clients skip the agency
+            </h2>
           </div>
+          <table className={styles.compare}>
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Typical agency</th><th scope="col">MakeWise</th></tr>
+            </thead>
+            <tbody>
+              {[
+                ["Who you talk to", "Account manager", "The developer"],
+                ["Pricing", "Hourly, unclear", "Fixed, agreed up front"],
+                ["Delivery", "Weeks to months", "3 to 10 days for most sites"],
+                ["Source code", "Often kept by agency", "Handed over to you"],
+              ].map(([k, a2, m]) => (
+                <tr key={k}><th scope="row">{k}</th><td>{a2}</td><td>{m}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </section>
 
         {/* ── 5. TECH STACK & ARCHITECTURE ── */}
