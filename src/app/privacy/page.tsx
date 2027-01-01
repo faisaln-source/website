@@ -13,19 +13,27 @@ export default function Page() {
     <Column maxWidth="s" gap="24" paddingY="64" paddingX="16" fillWidth>
       <Heading as="h1" variant="display-strong-s">Privacy Policy</Heading>
       <Text onBackground="neutral-weak" variant="body-default-s">
-        Draft. Have this reviewed before relying on it. Last updated December 2026.
+        Last updated 1 January 2027.
       </Text>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">What we collect</Heading>
-        <Text as="p" onBackground="neutral-weak">When you use the contact form, WhatsApp or email, we receive your name, email address, phone number and the project details you send. We do not sell this information.</Text>
+        <Text as="p" onBackground="neutral-weak">When you contact us by email or WhatsApp, we receive your name, email address or phone number, and the project details you send. The contact form opens your own email app with the message filled in, and this website keeps no copy of it.</Text>
       </Column>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">Why we collect it</Heading>
         <Text as="p" onBackground="neutral-weak">Only to reply to you, prepare a quote and deliver the work you hire us for.</Text>
       </Column>
       <Column gap="8">
+        <Heading as="h2" variant="heading-strong-l">Who else handles it</Heading>
+        <Text as="p" onBackground="neutral-weak">We never sell your details or share them with other businesses for their own use. Your messages reach us through Gmail and WhatsApp, and this website is hosted by Vercel. The globe on the home page loads its map from jsDelivr. These companies handle data under their own privacy policies. We would pass on your details only if the law requires it.</Text>
+      </Column>
+      <Column gap="8">
+        <Heading as="h2" variant="heading-strong-l">Cookies and tracking</Heading>
+        <Text as="p" onBackground="neutral-weak">This website sets no cookies and uses no analytics or advertising trackers. If you change the colour theme or choose an email app, your browser remembers that choice on your device.</Text>
+      </Column>
+      <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">How long we keep it</Heading>
-        <Text as="p" onBackground="neutral-weak">Enquiries are kept for up to 12 months. Client project records are kept as long as needed for support and accounting.</Text>
+        <Text as="p" onBackground="neutral-weak">We delete enquiries after 12 months, including emails and WhatsApp messages. Client project records are kept as long as needed for support and accounting.</Text>
       </Column>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">Your choices</Heading>

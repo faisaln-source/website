@@ -13,7 +13,7 @@ export default function Page() {
     <Column maxWidth="s" gap="24" paddingY="64" paddingX="16" fillWidth>
       <Heading as="h1" variant="display-strong-s">Terms of Service</Heading>
       <Text onBackground="neutral-weak" variant="body-default-s">
-        Draft. Have this reviewed before relying on it. Last updated December 2026.
+        Last updated 1 January 2027.
       </Text>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">Quotes and scope</Heading>
@@ -25,7 +25,7 @@ export default function Page() {
       </Column>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">Ownership</Heading>
-        <Text as="p" onBackground="neutral-weak">For websites and custom software, source code is handed over once the final payment is received, unless the quote says otherwise.</Text>
+        <Text as="p" onBackground="neutral-weak">For websites and custom software, source code is handed over only after the final payment is received, unless the quote says otherwise.</Text>
       </Column>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">Revisions and support</Heading>
@@ -33,7 +33,11 @@ export default function Page() {
       </Column>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">Liability</Heading>
-        <Text as="p" onBackground="neutral-weak">We fix defects in delivered work that are reported within the agreed support period. Our total liability is limited to the amount paid for the project.</Text>
+        <Text as="p" onBackground="neutral-weak">We fix defects in delivered work free of charge when you report them within the agreed support period. Our total liability is limited to the amount paid for the project.</Text>
+      </Column>
+      <Column gap="8">
+        <Heading as="h2" variant="heading-strong-l">Governing law</Heading>
+        <Text as="p" onBackground="neutral-weak">These terms follow the laws of India. The courts in Thiruvananthapuram, Kerala, handle any dispute.</Text>
       </Column>
       <Column gap="8">
         <Heading as="h2" variant="heading-strong-l">Contact</Heading>
