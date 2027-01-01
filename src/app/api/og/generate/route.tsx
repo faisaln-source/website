@@ -45,8 +45,8 @@ export async function GET(request: Request) {
         <span
           style={{
             padding: "1rem",
-            fontSize: "6rem",
-            lineHeight: "8rem",
+            fontSize: "4.5rem",
+            lineHeight: "6rem",
             letterSpacing: "-0.05em",
             whiteSpace: "wrap",
             textWrap: "balance",

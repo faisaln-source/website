@@ -13,7 +13,8 @@ export function pageMeta({
       description,
       baseURL,
       path,
-      image: `/api/og/generate?title=${encodeURIComponent(title)}`,
+      // The image already shows the name, and has room for two lines of title
+      image: `/api/og/generate?title=${encodeURIComponent(title.replace(" | MakeWise", ""))}`,
     }),
     alternates: { canonical: `${baseURL}${path}` },
   };
