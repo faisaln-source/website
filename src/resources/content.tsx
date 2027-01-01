@@ -57,13 +57,19 @@ const social: Social = [
   },
 ];
 
+/**
+ * Google review link. In Google Business Profile choose "Ask for reviews" and paste the
+ * link here (https://g.page/r/.../review). While empty, the review buttons stay hidden.
+ */
+const googleReviewLink = "https://g.page/r/CeLELG8gdpgTEBM/review";
+
 const home: Home = {
   path: "/",
   image: "/api/og/generate?title=MakeWise%20Digital%20Solutions",
   label: "Home",
   title: "POS, Clinic Software and Websites in Kerala | MakeWise",
   description:
-    "MakeWise is a software studio in Kerala. We build restaurant POS, dental clinic software, business websites and web apps, at a price agreed in writing.",
+    "MakeWise is a software studio in Kerala. We build custom software, restaurant POS, dental clinic software and websites, at a price agreed in writing.",
   headline: (
     <>
       High-impact digital products,
@@ -275,7 +281,7 @@ const work: Work = {
   label: "Services",
   title: "Website, POS and Software Prices in Kerala | MakeWise",
   description:
-    "Prices and timelines for restaurant POS, ClinicDesk dental software, business websites, web apps and ATS resumes. Prices start at ₹250.",
+    "Prices and timelines for custom software, restaurant POS, ClinicDesk dental software, business websites and resumes. Prices start at ₹250.",
 };
 
 const gallery: Gallery = {
@@ -307,4 +313,4 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+export { googleReviewLink, person, social, newsletter, home, about, blog, work, gallery };

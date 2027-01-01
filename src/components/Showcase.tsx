@@ -193,6 +193,7 @@ const TABS = [
     body: "Staff open a table or takeaway order, the kitchen gets a printed ticket, and checkout handles split bills and cash, card or UPI. Owners see sales and unpaid bills from their phone, and guests can order from your menu website.",
     facts: ["POS, owner web app and ordering website", "Kitchen tickets and split bills", "Restaurant package ₹20,000"],
     demo: "restaurant POS",
+    page: "/services/restaurant-pos-software",
   },
   {
     id: "clinic",
@@ -202,8 +203,38 @@ const TABS = [
     body: "Register patients with OP numbers, chart treatment tooth by tooth, book doctors without double bookings, and take full or part payments at checkout. Records stay encrypted on the clinic PC and work without internet.",
     facts: ["FDI tooth charts and treatment plans", "WhatsApp confirmations and OP slips", "₹8,500/year or ₹15,000 lifetime"],
     demo: "ClinicDesk dental software",
+    page: "/services/dental-clinic-software",
+  },
+  {
+    id: "custom",
+    label: "Custom software",
+    client: "Recent builds: medical store billing, school management",
+    title: "When no ready-made product fits, we build yours",
+    body: "The medical store software tracks every batch and expiry date, prints GST bills and asks for the prescription details a Schedule H sale needs. The school app gives the office fees and payroll, teachers their classes, and parents attendance on their phone.",
+    facts: ["Runs on one PC or in the browser", "Separate logins for owner and staff", "Quoted after a requirement call"],
+    demo: "custom software",
+    page: "/services/custom-software",
   },
 ] as const;
+
+function CustomShots() {
+  return (
+    <div className={s.shots}>
+      <figure className={s.real}>
+        <Image src="/images/work/app-medical.webp" alt="Medical store billing screen with batch, expiry, GST and prescription fields" width={1366} height={854} quality={90} sizes="(max-width: 960px) 100vw, 740px" />
+      </figure>
+      <div className={s.shotRow}>
+        <figure className={s.real}>
+          <Image src="/images/work/school-attendance.webp" alt="School app on a parent's phone showing daily attendance" width={720} height={808} sizes="280px" />
+        </figure>
+        <p>
+          <strong>Medical store billing and the school app</strong>
+          Above, a bill with batch, expiry and GST on every line. Here, the attendance a parent sees on their phone. Both show sample data.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export function Showcase() {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("pos");
@@ -225,7 +256,7 @@ export function Showcase() {
             {x.label}
           </button>
         ))}
-        <span className={s.hint}>Try it: the screens respond to clicks</span>
+        {tab !== "custom" && <span className={s.hint}>Try it: the screen responds to clicks</span>}
       </div>
 
       <div className={s.project} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} key={t.id}>
@@ -237,8 +268,9 @@ export function Showcase() {
           <a className={s.link} href={WA(t.demo)} target="_blank" rel="noopener noreferrer">
             Book a live demo on WhatsApp
           </a>
+          <a className={s.more} href={t.page}>{t.label} in detail</a>
         </div>
-        <div className={s.frame}>{t.id === "pos" ? <PosDemo /> : <ClinicDemo />}</div>
+        <div className={s.frame}>{t.id === "pos" ? <PosDemo /> : t.id === "clinic" ? <ClinicDemo /> : <CustomShots />}</div>
       </div>
     </div>
   );

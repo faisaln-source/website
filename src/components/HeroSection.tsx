@@ -1,27 +1,31 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import styles from "./HeroSection.module.css";
 
-const ROTATING_PHRASES = [
-  "from the billing counter to the kitchen.",
-  "from the front desk to the dental chair.",
-  "from first enquiry to final invoice.",
-  "built in Kerala and handed over to you.",
+// Each phrase comes with the screens it talks about. Sample data throughout.
+const SLIDES = [
+  { label: "Restaurant POS", rest: "", phrase: "from the counter to the kitchen.", screen: "app-pos", phone: "app-owner" },
+  { label: "ClinicDesk", rest: "", phrase: "from the front desk to the dental chair.", screen: "app-clinic", phone: "app-chat" },
+  { label: "Custom", rest: " software", phrase: "shaped around the way you work.", screen: "app-medical", phone: "app-school" },
+  { label: "Websites", rest: "", phrase: "and the website that brings customers in.", screen: "demo-rental", phone: "demo-rental-phone" },
 ];
 
 export function HeroSection() {
   const pathname = usePathname();
-  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [isRaised, setIsRaised] = useState(false);
+  const [target, setTarget] = useState<{ id: string } | null>(null);
   const curtainRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
 
   // Reveal text and background together once the hero image is decoded
   useEffect(() => {
     const light = document.documentElement.getAttribute("data-theme") === "light";
-    const img = new Image();
+    const img = new window.Image();
     img.src = light ? "/images/hero-bg-light.jpg" : "/images/hero-bg.jpg";
     const done = () => setReady(true);
     img.decode().then(done, done);
@@ -29,14 +33,12 @@ export function HeroSection() {
     return () => clearTimeout(t);
   }, []);
 
-  // Rotate tagline phrase
+  // Rotate phrase and screens together, until the visitor picks one or leaves the hero
   useEffect(() => {
-    const interval = setInterval(() => {
-      setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
-    }, 3200);
-
+    if (paused || isRaised || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = setInterval(() => setSlide((prev) => (prev + 1) % SLIDES.length), 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [paused, isRaised]);
 
   // Whenever navigating to Home page, ALWAYS show the Hero curtain at the top
   useEffect(() => {
@@ -72,10 +74,15 @@ export function HeroSection() {
 
   // Deep links (/#services, /#work, /#contact) open with the curtain raised
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id) return;
-    setIsRaised(true);
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    const show = (id: string) => {
+      if (!id) return;
+      setIsRaised(true);
+      setTarget({ id });
+    };
+    show(window.location.hash.slice(1));
+    const onShow = (e: Event) => show((e as CustomEvent<string>).detail);
+    window.addEventListener("makewise:show-section", onShow);
+    return () => window.removeEventListener("makewise:show-section", onShow);
   }, []);
 
   // Manage body scroll overflow while curtain is down
@@ -89,6 +96,13 @@ export function HeroSection() {
       document.body.style.overflow = "";
     }
   }, [isRaised]);
+
+  // Runs after the effect above, because the page cannot scroll while overflow is hidden
+  useEffect(() => {
+    if (!isRaised || !target) return;
+    document.getElementById(target.id)?.scrollIntoView();
+    setTarget(null);
+  }, [isRaised, target]);
 
   // Detect scroll intent while the curtain is down
   useEffect(() => {
@@ -118,6 +132,7 @@ export function HeroSection() {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.target as Element).closest?.("a, button")) return;
       if (["ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) {
         raiseCurtain();
       }
@@ -194,8 +209,8 @@ export function HeroSection() {
                 Software your business runs on,
               </span>
               <span className={styles.rotatorContainer}>
-                <span key={phraseIndex} className={styles.rotatingPhrase}>
-                  {ROTATING_PHRASES[phraseIndex]}
+                <span key={slide} className={styles.rotatingPhrase}>
+                  {SLIDES[slide].phrase}
                 </span>
               </span>
             </h1>
@@ -224,53 +239,33 @@ export function HeroSection() {
             </button>
           </div>
 
-          {/* Mobile CTA to explore (hidden on desktop, mobile-only) */}
-          <div className={styles.heroExploreWrapper}>
-            <button
-              type="button"
-              onClick={raiseCurtain}
-              className={styles.heroExploreMobile}
-              aria-label="Explore Services & Digital Solutions"
-            >
-              <span>Explore Services</span>
-              <span className={styles.heroExploreArrow}>↓</span>
-            </button>
-          </div>
           </div>
 
-          {/* What the software prints: a POS bill and a ClinicDesk OP slip (sample data) */}
-          <div className={styles.heroVisual} aria-hidden="true">
-            <div className={styles.receipt}>
-              <p className={styles.rcHead}>Table 6 · Bill #10482</p>
-              <p className={styles.rcMeta}>Dine-in · 12 Dec, 1:42 PM</p>
-              <ul className={styles.rcLines}>
-                <li><span>2 × Chicken Biryani</span><span>440</span></li>
-                <li><span>4 × Porotta</span><span>80</span></li>
-                <li><span>1 × Beef Fry</span><span>180</span></li>
-                <li><span>2 × Fresh Lime Soda</span><span>120</span></li>
-              </ul>
-              <div className={styles.rcSum}>
-                <span>Subtotal</span><span>820</span>
-                <span>GST 5%</span><span>41</span>
+          {/* Laptop and phone showing the product the headline is talking about */}
+          <div className={styles.stage}>
+            <div className={styles.devices} aria-hidden="true">
+              <div>
+                <div className={styles.lid}>
+                  {SLIDES.map((s, i) => (
+                    <Image key={s.screen} src={`/images/work/${s.screen}.webp`} alt="" fill sizes="(max-width: 1023px) 92vw, 900px" quality={90} priority={i === 0} data-on={i === slide || undefined} />
+                  ))}
+                </div>
+                <div className={styles.base} />
               </div>
-              <div className={styles.rcTotal}><span>Total</span><span>₹861</span></div>
-              <p className={styles.rcFoot}>Paid by UPI</p>
+              <div className={styles.phone}>
+                <div>
+                  {SLIDES.map((s, i) => (
+                    <Image key={s.phone} src={`/images/work/${s.phone}.webp`} alt="" fill sizes="220px" quality={90} priority={i === 0} data-on={i === slide || undefined} />
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className={styles.slip}>
-              <div className={styles.slipHead}>
-                <span>ClinicDesk · OP slip</span>
-                <strong>OP 0987</strong>
-              </div>
-              <dl className={styles.slipBody}>
-                <div><dt>Patient</dt><dd>Rahul M.</dd></div>
-                <div><dt>Doctor</dt><dd>Dr. Nair</dd></div>
-                <div><dt>Treatment</dt><dd>Root canal, tooth 26</dd></div>
-                <div><dt>Next visit</dt><dd>15 Dec, 10:15 AM</dd></div>
-              </dl>
-              <div className={styles.slipFoot}>
-                <span>Paid ₹2,500</span>
-                <span>Balance ₹4,500</span>
-              </div>
+            <div className={styles.picker} role="group" aria-label="Choose a product to preview">
+              {SLIDES.map((s, i) => (
+                <button key={s.label} type="button" aria-pressed={i === slide} onClick={() => { setSlide(i); setPaused(true); }}>
+                  {s.label}{s.rest && <span>{s.rest}</span>}
+                </button>
+              ))}
             </div>
           </div>
         </div>

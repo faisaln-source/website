@@ -2,31 +2,20 @@
 
 import { Button } from "@once-ui-system/core";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { SendEmailButton } from "@/app/work/SendEmailButton";
+import type { Service } from "./data";
 import sv from "./services.module.css";
-
-type Service = {
-  id: string;
-  cat: string;
-  title: string;
-  price: string;
-  timeline: string;
-  tag: string;
-  summary: string;
-  deliverables: string[];
-  cta: string;
-  href: string;
-};
 
 const IMAGES: Record<string, string> = {
   resume: "/images/services/01-resume.jpg",
   portfolio: "/images/services/02-portfolio.jpg",
   webapp: "/images/services/03-webapp.jpg",
-  pos: "/images/services/04-pos.jpg",
-  "business-website": "/images/services/06-website.jpg",
+  pos: "/images/work/app-pos.webp",
+  "business-website": "/images/work/demo-clinic.webp",
   dental: "/images/clinicdesk-screen.jpg",
-  custom: "/images/services/08-custom-crop.jpg",
+  custom: "/images/work/app-medical.webp",
 };
 
 const FILTERS = [
@@ -107,11 +96,12 @@ export function ServicesList({ services }: { services: Service[] }) {
               <ul className={sv.list}>
                 {svc.deliverables.map((d) => <li key={d}>{d}</li>)}
               </ul>
+              {svc.slug && <Link href={`/services/${svc.slug}`} className={sv.more}>{svc.title} in detail</Link>}
             </div>
             <div className={sv.actions}>
               {IMAGES[svc.id] && (
                 <div className={sv.thumb}>
-                  <Image src={IMAGES[svc.id]} alt="" fill sizes="(max-width: 900px) 100vw, 320px" />
+                  <Image src={IMAGES[svc.id]} alt={`${svc.title} by MakeWise`} fill sizes="(max-width: 900px) 100vw, 320px" />
                 </div>
               )}
               <Button id={`cta-${svc.id}`} href={svc.href} variant="primary" size="m" fillWidth>

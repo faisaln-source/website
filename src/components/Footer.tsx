@@ -1,7 +1,7 @@
 "use client";
 
 import { Row, IconButton, SmartLink, Text } from "@once-ui-system/core";
-import { person, social } from "@/resources";
+import { googleReviewLink, social } from "@/resources";
 import styles from "./Footer.module.scss";
 import { openEmailClient } from "@/components/ui/EmailModal";
 
@@ -18,9 +18,12 @@ export const Footer = ({ year }: { year: number }) => {
         </div>
         <ul className={styles.links}>
           <li><SmartLink href="/services">Services and pricing</SmartLink></li>
-          <li><SmartLink href="/services#pos">Restaurant POS</SmartLink></li>
-          <li><SmartLink href="/services#dental">ClinicDesk</SmartLink></li>
+          <li><SmartLink href="/services/restaurant-pos-software">Restaurant POS</SmartLink></li>
+          <li><SmartLink href="/services/dental-clinic-software">ClinicDesk</SmartLink></li>
+          <li><SmartLink href="/services/custom-software">Custom software</SmartLink></li>
+          <li><SmartLink href="/services/website-design">Website design</SmartLink></li>
           <li><SmartLink href="/about">About</SmartLink></li>
+          {googleReviewLink && <li><SmartLink href={googleReviewLink}>Write a Google review</SmartLink></li>}
           <li><SmartLink href="https://wa.me/917012080365">WhatsApp +91 70120 80365</SmartLink></li>
         </ul>
       </nav>

@@ -669,3 +669,22 @@
 .counter, .typewriter { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--brand-on-background-medium) !important; filter: none !important; }
 
 @media (max-width: 767px) { .contactWrap { padding: 0 20px; box-sizing: border-box; } }
+
+/* ── Websites: one wide screenshot beside two smaller ones ── */
+.sites { display: grid; grid-template-columns: 7fr 5fr; gap: 40px 32px; align-items: start; }
+.sites figure { margin: 0; }
+.sites figure:first-child { grid-row: span 2; }
+.sites img { display: block; width: 100%; height: auto; border: 1px solid var(--neutral-alpha-medium); border-radius: 8px; }
+.sites figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-top: 14px; font-size: 14px; color: var(--neutral-on-background-weak); }
+.sites strong { font-size: 16px; color: var(--neutral-on-background-strong); }
+.sites p { flex-basis: 100%; margin: 0; font-size: 15px; line-height: 1.5; }
+.sites figure:first-child strong { font-family: var(--font-heading); font-size: 24px; font-weight: 500; }
+
+/* ── Google review ── */
+.review { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 56px; padding: 24px 28px; border: 1px solid var(--neutral-alpha-medium); border-radius: 8px; background: var(--surface-background); }
+.review h3 { margin: 0 0 4px; font-family: var(--font-heading); font-size: 22px; font-weight: 500; color: var(--neutral-on-background-strong); }
+.review p { margin: 0; font-size: 15px; color: var(--neutral-on-background-weak); }
+.review a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--neutral-on-background-strong); border-radius: 8px; font-weight: 600; color: var(--neutral-on-background-strong); text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+.review a:hover { background: var(--neutral-on-background-strong); color: var(--page-background); }
+
+@media (max-width: 900px) { .sites { grid-template-columns: 1fr; } .sites figure:first-child { grid-row: auto; } }

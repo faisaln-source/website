@@ -10,6 +10,8 @@ const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],
   images: {
+    // 90 keeps the small text in product screens readable
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

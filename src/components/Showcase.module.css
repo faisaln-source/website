@@ -18,6 +18,7 @@
 .facts li { padding: 11px 0; border-bottom: 1px solid var(--neutral-alpha-weak); font-size: 15px; }
 .link { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 8px; background: #B4532A; color: #fdf8f3 !important; font-weight: 600; text-decoration: none; transition: background-color .15s ease; }
 .link:hover { background: #9a4522; }
+.more { display: inline-block; margin: 8px 0 0 20px; padding: 8px 0; color: inherit; font-weight: 600; text-underline-offset: 4px; }
 
 /* Product frame */
 .frame { background: var(--neutral-alpha-weak); border: 1px solid var(--neutral-alpha-medium); border-radius: 14px; padding: 10px; }
@@ -43,7 +44,7 @@
 .lines li[data-flash] { animation: flash .8s ease; }
 @keyframes flash { from { background: rgba(180, 83, 42, .22); } to { background: transparent; } }
 .qty { display: inline-flex; align-items: center; gap: 8px; }
-.qty button { width: 22px; height: 22px; border-radius: 4px; border: 1px solid var(--neutral-alpha-medium); background: none; color: var(--neutral-on-background-strong); cursor: pointer; line-height: 1; }
+.qty button { width: 28px; height: 28px; border-radius: 4px; border: 1px solid var(--neutral-alpha-medium); background: none; color: var(--neutral-on-background-strong); cursor: pointer; line-height: 1; }
 .qty button:hover { border-color: var(--neutral-on-background-strong); }
 .totals { display: grid; grid-template-columns: 1fr auto; gap: 4px 0; font-variant-numeric: tabular-nums; }
 .totals span:nth-child(even), .totals strong:last-child { text-align: right; }
@@ -79,11 +80,23 @@
 .chart [data-t="fill"] { background: #6b7f8f; border-color: #6b7f8f; color: #fff; }
 .legend i { display: inline-block; width: 8px; height: 8px; margin: 0 4px 0 8px; vertical-align: middle; }
 
+/* Custom software */
+.shots { display: flex; flex-direction: column; gap: 10px; }
+.shotRow { display: grid; grid-template-columns: 2fr 3fr; gap: 28px; align-items: center; }
+.shotRow p { margin: 0; padding-right: 20px; font-size: 15px; line-height: 1.6; color: var(--neutral-on-background-weak); }
+.shotRow strong { display: block; margin-bottom: 4px; color: var(--neutral-on-background-strong); }
+
 @media (max-width: 960px) {
   .project { grid-template-columns: 1fr; gap: 28px; }
   .hint { display: none; }
 }
 @media (max-width: 600px) {
+  .tabs { gap: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { margin-right: 12px; font-size: 14px; white-space: nowrap; }
+  .tabs button:last-of-type { margin-right: 0; }
+  .tabs button::after { bottom: 0; }
+  .shotRow { gap: 16px; }
+  .shotRow p { padding-right: 8px; font-size: 14px; }
   .posGrid, .clinicBody { grid-template-columns: 1fr; }
   .menu, .appts { border-right: 0; border-bottom: 1px solid var(--neutral-alpha-weak); }
 }

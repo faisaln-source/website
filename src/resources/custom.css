@@ -152,50 +152,6 @@ a[class*="primary"],
 /* Swatch Accordion CTAs */
 .swa-back-cta,
 .swa-back-cta *,
-.swa-mobile-cta,
-.swa-mobile-cta * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  fill: #ffffff !important;
-}
-
-/* ── Hero Explore Mobile CTA (Strictly mobile-only, hidden on desktop) ── */
-@media (min-width: 769px) {
-  [class*="heroExploreMobile"],
-  [class*="heroExploreWrapper"] {
-    display: none !important;
-  }
-}
-
-@media (max-width: 768px) {
-  [class*="heroExploreMobile"] {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-    padding: 8px 18px !important;
-    font-size: 0.8125rem !important;
-    font-weight: 600 !important;
-    gap: 6px !important;
-    background: #ea580c !important;
-    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%) !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    fill: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    box-shadow: 0 4px 16px rgba(234, 88, 12, 0.45) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  [class*="heroExploreMobile"] * {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    fill: #ffffff !important;
-  }
-}
-
 /* ── Outline Buttons ("Send email") ── */
 .btnOutline,
 [data-button-outline="true"] {
@@ -300,3 +256,8 @@ a.button[class*="_primary"] *,
 button.button[class*="_primary"] * { color: #fdf8f3 !important; -webkit-text-fill-color: #fdf8f3 !important; }
 a.button[class*="_primary"]:hover,
 button.button[class*="_primary"]:hover { background: #9a4522 !important; }
+
+/* contact form fields */
+.contact-field { width: 100%; box-sizing: border-box; padding: 11px 14px; border: 1px solid var(--neutral-border-medium); border-radius: 8px; background: var(--page-background); color: var(--neutral-on-background-strong); font: 400 16px/1.5 var(--font-body); transition: border-color .15s ease; }
+.contact-field:focus-visible { outline: 2px solid #b4532a; outline-offset: 1px; }
+textarea.contact-field { resize: vertical; min-height: 120px; }

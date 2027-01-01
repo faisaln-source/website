@@ -1,5 +1,6 @@
 import { Schema } from "@once-ui-system/core";
 import { home, about, person, baseURL } from "@/resources";
+import { JsonLd, business } from "@/utils/JsonLd";
 import { pageMeta } from "@/utils/pageMeta";
 import HomeClient from "./HomeClient";
 
@@ -21,6 +22,8 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
+      <JsonLd data={business} />
+      <JsonLd data={{ "@type": "WebSite", name: "MakeWise", alternateName: "MakeWise Digital Solutions", url: baseURL }} />
       <HomeClient />
     </>
   );

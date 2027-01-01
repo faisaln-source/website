@@ -46,12 +46,19 @@ export default TimeDisplay;
 
 // Pages in the menu, in order. A page shows when its route is enabled in
 // src/resources/once-ui.config.ts; add a page here to give it a menu item.
-const navItems: { href: keyof typeof routes; icon: IconName; label: string }[] = [
-  { href: "/about", icon: "person", label: about.label },
-  { href: "/services", icon: "grid", label: work.label },
-  { href: "/blog", icon: "book", label: blog.label },
-  { href: "/gallery", icon: "gallery", label: gallery.label },
+const navItems: { href: string; route: keyof typeof routes; icon: IconName; label: string }[] = [
+  { href: "/#work", route: "/", icon: "gallery", label: "Work" },
+  { href: "/services", route: "/services", icon: "grid", label: work.label },
+  { href: "/about", route: "/about", icon: "person", label: about.label },
+  { href: "/blog", route: "/blog", icon: "book", label: blog.label },
+  { href: "/gallery", route: "/gallery", icon: "gallery", label: gallery.label },
 ];
+
+const onNavClick = (href: string) => {
+  // On the home page a section link has to lift the hero first
+  if (href.startsWith("/#")) window.dispatchEvent(new CustomEvent("makewise:show-section", { detail: href.slice(2) }));
+  else window.scrollTo({ top: 0, behavior: "instant" });
+};
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
@@ -115,7 +122,7 @@ export const Header = () => {
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
               {navItems.map(
                 (item) =>
-                  routes[item.href] && (
+                  routes[item.route] && (
                     <Fragment key={item.href}>
                       <Row s={{ hide: true }}>
                         <ToggleButton
@@ -123,24 +130,15 @@ export const Header = () => {
                           href={item.href}
                           label={item.label}
                           selected={pathname.startsWith(item.href)}
-                          onClick={() => {
-                            if (typeof window !== "undefined") {
-                              window.scrollTo({ top: 0, behavior: "instant" });
-                            }
-                          }}
+                          onClick={() => onNavClick(item.href)}
                         />
                       </Row>
                       <Row hide s={{ hide: false }}>
                         <ToggleButton
-                          prefixIcon={item.icon}
                           href={item.href}
-                          aria-label={item.label}
+                          label={item.label}
                           selected={pathname.startsWith(item.href)}
-                          onClick={() => {
-                            if (typeof window !== "undefined") {
-                              window.scrollTo({ top: 0, behavior: "instant" });
-                            }
-                          }}
+                          onClick={() => onNavClick(item.href)}
                         />
                       </Row>
                     </Fragment>

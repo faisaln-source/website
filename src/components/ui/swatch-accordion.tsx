@@ -408,19 +408,12 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
     };
   }, []);
 
-  const [flippedIndex, setFlippedIndex] = React.useState<number | null>(null);
-
-  const toggleFlip = React.useCallback((index: number) => {
-    setFlippedIndex((curr) => (curr === index ? null : index));
-  }, []);
-
   const autoplayOn = autoplay && !reduced && count > 1;
 
   const open = React.useCallback(
-    (index: number, andFlip = false) => {
+    (index: number) => {
       setCycle((c) => c + 1);
       setActive(index);
-      setFlippedIndex(andFlip ? index : null);
     },
     [setActive],
   );
@@ -428,16 +421,15 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
   const advance = React.useCallback(() => {
     setCycle((c) => c + 1);
     setActive((a: number) => (a + 1) % count);
-    setFlippedIndex(null);
   }, [count, setActive]);
 
   const onStripEnter = (e: React.PointerEvent, index: number) => {
     if (trigger !== "hover" || e.pointerType === "touch") return;
-    if (index === active) return; // Do not interrupt or clear flip if already active
+    if (index === active) return;
     if (hoverTimer.current !== null) window.clearTimeout(hoverTimer.current);
     hoverTimer.current = window.setTimeout(() => {
       hoverTimer.current = null;
-      open(index, false);
+      open(index);
     }, 60);
   };
 
@@ -451,11 +443,7 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
   const onKeyDown = (e: React.KeyboardEvent, index: number) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      if (active === index) {
-        toggleFlip(index);
-      } else {
-        open(index, false);
-      }
+      open(index);
       return;
     }
     let next = -1;
@@ -607,7 +595,6 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
       <div className="swa-track">
         {items.map((item, index) => {
           const isOpen = index === active;
-          const isFlipped = isOpen && flippedIndex === index;
           const pinEnd =
             (isOpen && index > prev) || (index === prev && !isOpen && index > active);
           const image =
@@ -636,7 +623,6 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
           const linked = hasLink(item.link);
           const triggerId = `swa-${uid}-t${index}`;
           const panelId = `swa-${uid}-p${index}`;
-          const headingId = `swa-${uid}-h${index}`;
           const stripStyle: React.CSSProperties = {
             ["--swa-color" as any]: item.color || "#E9E7E1",
             ["--swa-focus" as any]: String(focus),
@@ -648,160 +634,49 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
               className="swa-strip"
               data-open={isOpen ? "" : undefined}
               data-pin={pinEnd ? "end" : undefined}
-              data-flipped={isFlipped ? "" : undefined}
               style={stripStyle}
-              onClick={() => {
-                if (!isOpen) {
-                  open(index, false);
-                } else {
-                  toggleFlip(index);
-                }
-              }}
+              onClick={() => open(index)}
               onPointerEnter={(e) => onStripEnter(e, index)}
               onPointerLeave={onStripLeave}
             >
-              {/* 3D FLIPPER CONTAINER */}
-              <div className="swa-flipper">
-                {/* FRONT FACE: IMAGE ONLY */}
-                <div
-                  className="swa-flip-face swa-flip-front"
-                  onClick={(e) => {
-                    if (isOpen) {
-                      e.stopPropagation();
-                      toggleFlip(index);
-                    }
-                  }}
-                >
-                  <div className="swa-media" aria-hidden="true">
-                    <Image
-                      className="swa-img"
-                      src={image.src}
-                      width={1200}
-                      height={896}
-                      sizes="(max-width: 640px) 100vw, 1100px"
-                      alt={image.alt || ""}
-                      draggable={false}
-                    />
-                    <div className="swa-scrim" />
-                  </div>
+              <div className="swa-media" aria-hidden="true">
+                <Image
+                  className="swa-img"
+                  src={image.src}
+                  width={1200}
+                  height={896}
+                  sizes="(max-width: 640px) 100vw, 1100px"
+                  alt=""
+                  draggable={false}
+                />
+                <div className="swa-scrim" />
+              </div>
 
-                  {isOpen && (
-                    <div
-                      className="swa-front-overlay"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleFlip(index);
-                      }}
+              {isOpen && (
+                <div className="swa-details" id={panelId}>
+                  <Heading className="swa-title" style={title.rest}>{item.title}</Heading>
+                  {item.description && (
+                    <p className="swa-desc" style={body.rest}>{item.description}</p>
+                  )}
+                  {tags.length > 0 && (
+                    <ul className="swa-tags">
+                      {tags.map((tag) => <li key={tag}>{tag}</li>)}
+                    </ul>
+                  )}
+                  {item.button && linked && (
+                    <a
+                      className="swa-cta"
+                      href={item.link}
+                      target={item.newTab ? "_blank" : undefined}
+                      rel={item.newTab ? "noopener noreferrer" : undefined}
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      <div className="swa-front-top">
-                        <div className="swa-front-badge">
-                          <span className="swa-front-num">{pad2(index)}</span>
-                          <span className="swa-front-title-pill">{item.title}</span>
-                        </div>
-                      </div>
-
-                      {/* Mobile details directly visible on front face */}
-                      <div className="swa-mobile-details">
-                        {tags.length > 0 && (
-                          <div className="swa-mobile-tags">
-                            {tags.map((tag, ti) => (
-                              <span key={ti} className="swa-mobile-tag">
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                        {item.description && (
-                          <p className="swa-mobile-desc">{item.description}</p>
-                        )}
-                        {item.button && item.button.trim() && linked && (
-                          <a
-                            className="swa-mobile-cta"
-                            href={item.link}
-                            target={item.newTab ? "_blank" : undefined}
-                            rel={item.newTab ? "noopener noreferrer" : undefined}
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <span>{item.button}</span>
-                            <ArrowIcon />
-                          </a>
-                        )}
-                      </div>
-                    </div>
+                      <span>{item.button}</span>
+                      <ArrowIcon />
+                    </a>
                   )}
                 </div>
-
-                {/* BACK FACE: WRITINGS ONLY */}
-                <div
-                  className="swa-flip-face swa-flip-back"
-                  onClick={() => {
-                    toggleFlip(index);
-                  }}
-                >
-                  <div className="swa-back-container">
-                    <div className="swa-back-header">
-                      <div className="swa-back-badge-group">
-                        <span className="swa-back-num">{pad2(index)}</span>
-                        <span className="swa-back-category">SERVICE OVERVIEW</span>
-                      </div>
-                      <button
-                        type="button"
-                        className="swa-back-flip-btn"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleFlip(index);
-                        }}
-                        aria-label="Flip back to preview"
-                      >
-                        <span className="swa-flip-icon">↺</span>
-                        <span>View preview</span>
-                      </button>
-                    </div>
-
-                    <div className="swa-back-body">
-                      <Heading
-                        id={headingId}
-                        className="swa-back-title"
-                        style={title.rest}
-                      >
-                        {item.title}
-                      </Heading>
-
-                      {tags.length > 0 && (
-                        <div className="swa-back-tags" aria-label="Tags">
-                          {tags.map((tag, ti) => (
-                            <span key={ti} className="swa-back-tag">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {item.description && (
-                        <p className="swa-back-desc" style={body.rest}>
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="swa-back-footer">
-                      {item.button && item.button.trim() && linked ? (
-                        <a
-                          className="swa-back-cta"
-                          href={item.link}
-                          target={item.newTab ? "_blank" : undefined}
-                          rel={item.newTab ? "noopener noreferrer" : undefined}
-                          onClick={(e) => e.stopPropagation()}
-                          style={body.rest}
-                        >
-                          <span>{item.button}</span>
-                          <ArrowIcon />
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              )}
 
               {/* Accessible Trigger Button for Keyboard */}
               <button
@@ -813,11 +688,10 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
                 className="swa-trigger"
                 aria-label={item.title || `Item ${index + 1}`}
                 aria-expanded={isOpen}
-                aria-controls={panelId}
+                aria-controls={isOpen ? panelId : undefined}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (!isOpen) open(index, false);
-                  else toggleFlip(index);
+                  open(index);
                 }}
                 onKeyDown={(e) => onKeyDown(e, index)}
               />
@@ -840,7 +714,7 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
                   className="swa-plw"
                   onClick={(e) => {
                     e.stopPropagation();
-                    open(index, true);
+                    open(index);
                   }}
                 >
                   <span className="swa-plus">
@@ -871,44 +745,22 @@ const CSS = `
 .swa-strip[data-open]{flex-grow:1;}
 .swa-strip::after{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.35);}
 
-/* 3D Flipper Engine */
-.swa-flipper{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.85,.3,1);transform:rotateY(0deg);border-radius:inherit;transform-origin:center center;}
-.swa-strip[data-flipped] .swa-flipper{transform:rotateY(180deg);}
-.swa-flip-face{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:center center;}
-.swa-flip-front{transform:rotateY(0deg);z-index:2;cursor:pointer;}
-.swa-strip[data-flipped] .swa-flip-front{pointer-events:none;}
-.swa-flip-back{transform:rotateY(180deg);z-index:3;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;}
-.swa-strip[data-flipped] .swa-flip-back{opacity:1;pointer-events:auto;}
-
-/* Front Face Elements (Photo Only) */
+/* Photo */
 .swa-media{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;clip-path:inset(0 round var(--swa-radius));-webkit-clip-path:inset(0 round var(--swa-radius));}
 .swa-img{position:absolute;top:0;height:100%;width:var(--swa-open-w);max-width:none;left:calc((100% - var(--swa-open-w)) * var(--swa-focus));object-fit:cover;object-position:calc(var(--swa-focus) * 100%) 50%;display:block;user-select:none;-webkit-user-select:none;pointer-events:none;transform:scale(1.08);transform-origin:calc(var(--swa-focus) * 100%) 55%;transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .6s ease;image-rendering:-webkit-optimize-contrast;}
 .swa-strip[data-open] .swa-img{transform:scale(1);}
-.swa-scrim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(130% 80% at 0% 100%, color-mix(in srgb,var(--swa-color) 88%,transparent) 0%, color-mix(in srgb,var(--swa-color) 55%,transparent) 32%, transparent 62%);}
+.swa-scrim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;background:linear-gradient(to top,rgba(24,15,10,.95) 0%,rgba(24,15,10,.86) 38%,rgba(24,15,10,.25) 68%,transparent 85%);}
 .swa[data-scrim] .swa-strip[data-open] .swa-scrim{opacity:1;}
 
-.swa-front-overlay{position:absolute;inset:0;z-index:5;pointer-events:auto;display:flex;flex-direction:column;justify-content:flex-start;padding:26px 28px;cursor:pointer;}
-.swa-front-top{display:flex;align-items:center;justify-content:flex-start;}
-.swa-front-badge{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 8px;border-radius:999px;background:rgba(14,14,18,.8);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px -6px rgba(0,0,0,.6);}
-.swa-front-num{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--swa-color);color:#141414;font-size:11px;font-weight:900;line-height:1;}
-.swa-front-title-pill{font-size:14px;font-weight:800;color:#ffffff !important;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.8);}
-
-/* Back Face Elements (Writings Only) */
-.swa-back-container{position:absolute;inset:0;width:100%;height:100%;padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 85% 15%, color-mix(in srgb,var(--swa-color) 32%,transparent) 0%, transparent 55%),radial-gradient(circle at 10% 90%, color-mix(in srgb,var(--swa-color) 20%,transparent) 0%, transparent 60%),#111116;border-radius:inherit;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 50px -12px rgba(0,0,0,.7);color:#ffffff;}
-.swa-back-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;}
-.swa-back-badge-group{display:flex;align-items:center;gap:10px;}
-.swa-back-num{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--swa-color);color:#141414;font-size:12px;font-weight:900;line-height:1;}
-.swa-back-category{font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.6);text-transform:uppercase;}
-.swa-back-flip-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s ease;}
-.swa-back-flip-btn:hover{background:rgba(255,255,255,.25);transform:scale(1.04);}
-.swa-back-body{display:flex;flex-direction:column;align-items:flex-start;margin:auto 0;max-width:520px;}
-.swa-back-title{font-size:36px;font-weight:800;letter-spacing:-0.03em;color:#ffffff !important;margin:0 0 14px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.6);}
-.swa-back-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
-.swa-back-tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#ffffff;font-size:12px;font-weight:600;}
-.swa-back-desc{font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.85);margin:0 0 12px;max-width:48ch;text-wrap:pretty;}
-.swa-back-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;}
-.swa-back-cta{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:999px;background:var(--swa-color);color:#ffffff !important;font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 8px 24px -6px color-mix(in srgb,var(--swa-color) 60%,transparent);cursor:pointer;}
-.swa-back-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px -4px color-mix(in srgb,var(--swa-color) 80%,transparent);}
+/* Open panel: name, description, facts and action, always visible */
+.swa-details{position:absolute;left:0;bottom:0;z-index:5;width:min(600px,var(--swa-open-w));padding:28px 32px 30px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;cursor:default;animation:swaDetails .45s cubic-bezier(.16,1,.3,1) .12s both;}
+@keyframes swaDetails{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.swa-title{margin:0;font-family:var(--font-heading);font-size:34px;font-weight:500;line-height:1.1;letter-spacing:-.02em;color:#fdf8f3;}
+.swa-desc{margin:0;font-size:15.5px;line-height:1.55;color:rgba(253,248,243,.88);max-width:54ch;text-wrap:pretty;}
+.swa-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;font-weight:600;color:#f3c9b1;}
+.swa-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;padding:0 20px;border-radius:8px;background:var(--swa-color);color:#fdf8f3 !important;font-size:15px;font-weight:600;text-decoration:none;transition:background-color .15s ease;}
+.swa-cta:hover{background:color-mix(in srgb,var(--swa-color) 86%,#000);}
+.swa-cta:focus-visible{outline:2px solid #fdf8f3;outline-offset:3px;}
 
 /* Trigger button */
 .swa-trigger{appearance:none;-webkit-appearance:none;position:absolute;inset:0;z-index:2;margin:0;padding:0;border:0;background:transparent;border-radius:inherit;cursor:pointer;outline:none;}
@@ -933,7 +785,6 @@ const CSS = `
 .swa-pi{display:block;transition:transform .6s var(--swa-out);}
 
 /* Responsive & Mobile */
-.swa-mobile-details{display:none;}
 @media (max-width: 768px) {
   .swa { height: auto !important; min-height: unset !important; }
   .swa-track { height: auto !important; min-height: unset !important; }
@@ -944,19 +795,14 @@ const CSS = `
   .swa[data-dir="auto"] .swa-strip{flex:none;height:var(--swa-bar);transition-property:height;}
   .swa[data-dir="auto"] .swa-strip[data-open]{height:490px;}
   .swa[data-dir="auto"] .swa-img{width:100%;height:200px;left:0;top:0;transform-origin:50% 0;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);object-fit:cover;}
-  .swa[data-dir="auto"] .swa-front-overlay{position:absolute;inset:0;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;z-index:5;pointer-events:auto;}
-  .swa[data-dir="auto"] .swa-mobile-details{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:auto;}
-  .swa[data-dir="auto"] .swa-mobile-tags{display:flex;flex-wrap:wrap;gap:6px;}
-  .swa[data-dir="auto"] .swa-mobile-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#ffffff;font-size:11px;font-weight:600;}
-  .swa[data-dir="auto"] .swa-mobile-desc{font-size:13px;line-height:1.5;color:rgba(255,255,255,.9);margin:0;max-width:100%;}
-  .swa[data-dir="auto"] .swa-mobile-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:var(--swa-color);color:#ffffff !important;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px color-mix(in srgb,var(--swa-color) 60%,transparent);cursor:pointer;}
+  .swa[data-dir="auto"] .swa-details{width:100%;padding:20px;gap:10px;}
+  .swa-title{font-size:26px;}
+  .swa-desc{font-size:14.5px;line-height:1.5;}
+  .swa-scrim{display:none;}
+  .swa[data-dir="auto"] .swa-strip[data-open]{background:#1d130d;}
   .swa[data-dir="auto"] .swa-closed{width:auto;right:0;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 14px 0 20px;}
   .swa[data-dir="auto"] .swa-vt{margin:0 auto 0 0;}
-  .swa[data-dir="auto"] .swa-vtitle{writing-mode:horizontal-tb;transform:none;}
-  .swa-back-container{padding:20px;}
-  .swa-back-title{font-size:24px;margin-bottom:8px;}
-  .swa-back-desc{font-size:13px;line-height:1.45;}
-  .swa-back-tags{display:none;}
+  .swa[data-dir="auto"] .swa-vtitle{writing-mode:horizontal-tb;transform:none;font-size:18px;}
 }
 
 @media (hover:hover) and (pointer:fine){
@@ -968,11 +814,11 @@ const CSS = `
   .swa-strip[data-open]:hover .swa-img{transform:scale(1.015);}
 }
 @media (prefers-reduced-motion: reduce){
+  .swa-details{animation:none;}
   .swa *,.swa *::before,.swa *::after{transition-duration:.01ms !important;transition-delay:0s !important;}
   .swa-img,.swa-strip[data-open] .swa-img{transform:none !important;}
 }
 @media (prefers-contrast: more){
-  .swa-desc{opacity:1;}
   .swa-num{opacity:1;}
   .swa-scrim{background:color-mix(in srgb,var(--swa-color) 70%,transparent) !important;}
 }

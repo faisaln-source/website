@@ -477,15 +477,22 @@ export default function ContactWithGlobe({
   className,
 }: ContactWithGlobeProps) {
   const [formState, setFormState] = useState({ name: "", service: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `Project inquiry from ${formState.name}${formState.service ? ` — ${formState.service}` : ""}`;
-    const body = `Name: ${formState.name}\nService: ${formState.service}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`;
-    openEmailClient({ to: "makewisedigitalsolution@gmail.com", subject, body });
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    const { name, service, email, message } = formState;
+    const details = [`Name: ${name}`, service && `Service: ${service}`, email && `Email: ${email}`].filter(Boolean);
+    const body = `${details.join("\n")}\n\n${message}`;
+    const button = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (button?.value === "email") {
+      openEmailClient({
+        to: "makewisedigitalsolution@gmail.com",
+        subject: `Project inquiry from ${name}${service ? `: ${service}` : ""}`,
+        body,
+      });
+    } else {
+      window.open(`https://wa.me/917012080365?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+    }
   };
 
   return (
@@ -496,7 +503,7 @@ export default function ContactWithGlobe({
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
 
         {/* Header */}
-        <div className="flex flex-col items-center text-center gap-4 mb-12">
+        <div className="flex flex-col items-center text-center gap-4" style={{ marginBottom: 48 }}>
           <motion.div
             initial={{ opacity: 0, y: -12 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.8, ease: smoothEase }}
@@ -608,7 +615,7 @@ export default function ContactWithGlobe({
             <div>
               <h3 className="text-lg font-semibold mb-0.5" style={{ color: "var(--neutral-on-background-strong)" }}>Send a message</h3>
               <p className="text-sm" style={{ color: "var(--neutral-on-background-weak)" }}>
-                Fill out the form and you will get a quote by reply.
+                Your details open in WhatsApp or email, ready to send.
               </p>
             </div>
 
@@ -617,81 +624,60 @@ export default function ContactWithGlobe({
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Your name</label>
+                  <label className="text-sm font-medium" htmlFor="cf-name" style={{ color: "var(--neutral-on-background-weak)" }}>Your name</label>
                   <input
-                    type="text" required placeholder="e.g. Arjun Kumar"
+                    id="cf-name" autoComplete="name" type="text" required placeholder="e.g. Arjun Kumar"
                     value={formState.name} onChange={e => setFormState(s => ({ ...s, name: e.target.value }))}
-                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-colors duration-200"
-                    style={{
-                      background: "var(--surface-background)",
-                      border: "1px solid var(--neutral-border-medium)",
-                      color: "var(--neutral-on-background-strong)",
-                    }}
+                    className="contact-field"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Service needed</label>
+                  <label className="text-sm font-medium" htmlFor="cf-service" style={{ color: "var(--neutral-on-background-weak)" }}>Service needed</label>
                   <select
+                    id="cf-service"
                     value={formState.service} onChange={e => setFormState(s => ({ ...s, service: e.target.value }))}
-                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-colors duration-200"
-                    style={{
-                      background: "var(--surface-background)",
-                      border: "1px solid var(--neutral-border-medium)",
-                      color: "var(--neutral-on-background-strong)",
-                    }}
+                    className="contact-field"
                   >
                     <option value="">Select service...</option>
-                    <option>ATS Resume</option>
+                    <option>Custom Software</option>
                     <option>Portfolio Website</option>
                     <option>Business Website</option>
                     <option>Web Application</option>
                     <option>POS and Billing Software</option>
                     <option>Restaurant POS Package</option>
                     <option>ClinicDesk Dental Software</option>
-                    <option>Custom Software</option>
+                    <option>ATS Resume</option>
                     <option>Other</option>
                   </select>
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Email address</label>
+                <label className="text-sm font-medium" htmlFor="cf-email" style={{ color: "var(--neutral-on-background-weak)" }}>Email address (optional)</label>
                 <input
-                  type="email" required placeholder="you@example.com"
+                  id="cf-email" autoComplete="email" type="email" placeholder="you@example.com"
                   value={formState.email} onChange={e => setFormState(s => ({ ...s, email: e.target.value }))}
-                  className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-colors duration-200"
-                  style={{
-                    background: "var(--neutral-alpha-weak)",
-                    border: "1px solid var(--neutral-border-medium)",
-                    color: "var(--neutral-on-background-strong)",
-                  }}
+                  className="contact-field"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium" style={{ color: "var(--neutral-on-background-weak)" }}>Project details</label>
+                <label className="text-sm font-medium" htmlFor="cf-message" style={{ color: "var(--neutral-on-background-weak)" }}>Project details</label>
                 <textarea
+                  id="cf-message"
                   required rows={4}
                   placeholder="Describe your project: what you need, your timeline, and your budget range."
                   value={formState.message} onChange={e => setFormState(s => ({ ...s, message: e.target.value }))}
-                  className="w-full rounded-xl px-4 py-3 text-sm resize-none outline-none transition-colors duration-200"
-                  style={{
-                    background: "var(--neutral-alpha-weak)",
-                    border: "1px solid var(--neutral-border-medium)",
-                    color: "var(--neutral-on-background-strong)",
-                  }}
+                  className="contact-field"
                 />
               </div>
 
-              <div className="flex justify-start w-full pt-2">
-                <Button
-                  id="contact-submit"
-                  type="submit"
-                  variant="primary"
-                  size="l"
-                  arrowIcon
-                >
-                  {submitted ? "Email app opened" : "Send message"}
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button id="contact-submit" type="submit" variant="primary" size="l">
+                  Send on WhatsApp
+                </Button>
+                <Button type="submit" name="via" value="email" variant="secondary" size="l">
+                  Send by email
                 </Button>
               </div>
             </form>

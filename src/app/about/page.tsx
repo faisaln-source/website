@@ -90,23 +90,22 @@ export default function About() {
           <div className={styles.heroContentLeft}>
             <RevealFx translateY="8" delay={100}>
               <span className={styles.sectionEyebrow} style={{ marginBottom: "1rem", display: "inline-block" }}>
-                Direct-to-developer digital studio
+                Software studio in Kerala
               </span>
             </RevealFx>
 
             <RevealFx translateY="12" delay={150}>
               <h1 className={styles.mainHeading}>
-                Building high-impact digital products{" "}
-                <span className={styles.gradientText}>without agency bloat.</span>
+                Software and websites,{" "}
+                <span className={styles.gradientText}>built by the person you talk to.</span>
               </h1>
             </RevealFx>
 
             <RevealFx translateY="12" delay={300}>
               <p className={styles.leadSubtitle}>
-                MakeWise was founded to solve a common client frustration: inflated
-                invoices, endless delays, and non-technical middle managers. Here, you
-                work directly with the builder, with no account managers, no markup,
-                and no mystery.
+                MakeWise builds software and websites for clinics, restaurants,
+                shops and schools. You deal directly with the developer, from the
+                first message to handover, at a price agreed in writing.
               </p>
             </RevealFx>
 
