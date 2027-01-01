@@ -1,28 +1,30 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { DEMOS, HeroDemo } from "./HeroDemo";
 import styles from "./HeroSection.module.css";
 
 // Each phrase comes with the screens it talks about. Sample data throughout.
 const SLIDES = [
-  { label: "Restaurant POS", rest: "", phrase: "from the counter to the kitchen.", screen: "app-pos", phone: "app-owner" },
-  { label: "ClinicDesk", rest: "", phrase: "from the front desk to the dental chair.", screen: "app-clinic", phone: "app-chat" },
-  { label: "Custom", rest: " software", phrase: "shaped around the way you work.", screen: "app-medical", phone: "app-school" },
-  { label: "Websites", rest: "", phrase: "and the website that brings customers in.", screen: "demo-rental", phone: "demo-rental-phone" },
-];
+  { label: "Restaurant POS", rest: "", phrase: "from the counter to the kitchen.", demo: "pos" },
+  { label: "ClinicDesk", rest: "", phrase: "from the front desk to the dental chair.", demo: "clinic" },
+  { label: "Custom", rest: " software", phrase: "shaped around the way you work.", demo: "custom" },
+  { label: "Websites", rest: "", phrase: "and the website that brings customers in.", demo: "site" },
+] as const;
 
 export function HeroSection() {
   const pathname = usePathname();
   const [slide, setSlide] = useState(0);
+  const [from, setFrom] = useState(0); // the slide being replaced
+  const [step, setStep] = useState(0); // how far the demo on screen has played
   const [paused, setPaused] = useState(false);
   const [isRaised, setIsRaised] = useState(false);
   const [target, setTarget] = useState<{ id: string } | null>(null);
   const curtainRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
 
-  // Reveal text and background together once the hero image is decoded
+  // Fade the artwork in, and start the demo, once the hero image is decoded
   useEffect(() => {
     const light = document.documentElement.getAttribute("data-theme") === "light";
     const img = new window.Image();
@@ -33,12 +35,28 @@ export function HeroSection() {
     return () => clearTimeout(t);
   }, []);
 
-  // Rotate phrase and screens together, until the visitor picks one or leaves the hero
+  const show = useCallback((next: number) => {
+    setFrom(slide);
+    setSlide(next);
+    setStep(0);
+  }, [slide]);
+
+  // Play the demo step by step, then move on to the next product. A product the visitor
+  // picked plays once and stays. Nothing plays behind the raised curtain.
   useEffect(() => {
-    if (paused || isRaised || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const interval = setInterval(() => setSlide((prev) => (prev + 1) % SLIDES.length), 5000);
-    return () => clearInterval(interval);
-  }, [paused, isRaised]);
+    if (isRaised || !ready) return;
+    const last = DEMOS[SLIDES[slide].demo].length;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStep(last);
+      return;
+    }
+    if (step === last && paused) return;
+    const t = setTimeout(
+      () => (step < last ? setStep(step + 1) : show((slide + 1) % SLIDES.length)),
+      step === 0 ? 900 : step < last ? 1450 : 3000,
+    );
+    return () => clearTimeout(t);
+  }, [slide, step, paused, isRaised, ready, show]);
 
   // Whenever navigating to Home page, ALWAYS show the Hero curtain at the top
   useEffect(() => {
@@ -243,26 +261,10 @@ export function HeroSection() {
 
           {/* Laptop and phone showing the product the headline is talking about */}
           <div className={styles.stage}>
-            <div className={styles.devices} aria-hidden="true">
-              <div>
-                <div className={styles.lid}>
-                  {SLIDES.map((s, i) => (
-                    <Image key={s.screen} src={`/images/work/${s.screen}.webp`} alt="" fill sizes="(max-width: 1023px) 92vw, 900px" quality={90} priority={i === 0} data-on={i === slide || undefined} />
-                  ))}
-                </div>
-                <div className={styles.base} />
-              </div>
-              <div className={styles.phone}>
-                <div>
-                  {SLIDES.map((s, i) => (
-                    <Image key={s.phone} src={`/images/work/${s.phone}.webp`} alt="" fill sizes="220px" quality={90} priority={i === 0} data-on={i === slide || undefined} />
-                  ))}
-                </div>
-              </div>
-            </div>
+            <HeroDemo active={SLIDES[slide].demo} step={step} load={ready ? [SLIDES[slide].demo, SLIDES[(slide + 1) % SLIDES.length].demo, SLIDES[from].demo] : []} />
             <div className={styles.picker} role="group" aria-label="Choose a product to preview">
               {SLIDES.map((s, i) => (
-                <button key={s.label} type="button" aria-pressed={i === slide} onClick={() => { setSlide(i); setPaused(true); }}>
+                <button key={s.label} type="button" aria-pressed={i === slide} onClick={() => { show(i); setPaused(true); }}>
                   {s.label}{s.rest && <span>{s.rest}</span>}
                 </button>
               ))}
