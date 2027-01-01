@@ -13,6 +13,16 @@ const SLIDES = [
   { label: "Websites", rest: "", phrase: "and the website that brings customers in.", demo: "site" },
 ] as const;
 
+// Same four files as .bgArtwork in the CSS, requested before the CSS has arrived.
+// shortcut: follows the device theme, so a visitor who switched theme fetches one small extra file
+const ARTWORK = (["light", "dark"] as const).flatMap((theme) =>
+  [true, false].map((tall) => ({
+    href: `/images/hero-bg${theme === "light" ? "-light" : ""}${tall ? "-phone" : ""}.webp`,
+    media: tall ? "(max-aspect-ratio: 13/16)" : "(min-aspect-ratio: 8126/10000)",
+    theme,
+  })),
+);
+
 export function HeroSection() {
   const pathname = usePathname();
   const [slide, setSlide] = useState(0);
@@ -24,15 +34,16 @@ export function HeroSection() {
   const curtainRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
 
-  // Fade the artwork in, and start the demo, once the hero image is decoded
+  // The first picture and the artwork get the connection to themselves; the demo and the
+  // other products' pictures follow once the page has loaded
   useEffect(() => {
-    const light = document.documentElement.getAttribute("data-theme") === "light";
-    const img = new window.Image();
-    img.src = light ? "/images/hero-bg-light.jpg" : "/images/hero-bg.jpg";
     const done = () => setReady(true);
-    img.decode().then(done, done);
-    const t = setTimeout(done, 1200);
-    return () => clearTimeout(t);
+    if (document.readyState === "complete") {
+      done();
+      return;
+    }
+    window.addEventListener("load", done);
+    return () => window.removeEventListener("load", done);
   }, []);
 
   const show = useCallback((next: number) => {
@@ -199,10 +210,13 @@ export function HeroSection() {
 
   return (
     <>
+      {ARTWORK.map((a) => (
+        <link key={a.href} rel="preload" as="image" href={a.href} media={`${a.media} and (prefers-color-scheme: ${a.theme})`} />
+      ))}
       {/* ── TOP LAYER: FIXED HERO CURTAIN ── */}
       <aside
         ref={curtainRef}
-        className={`${styles.curtainTopLayer} ${isRaised ? styles.curtainRaised : ""} ${ready ? styles.ready : ""}`}
+        className={`${styles.curtainTopLayer} ${isRaised ? styles.curtainRaised : ""}`}
         aria-label="Hero Curtain Overlay"
         aria-hidden={isRaised}
       >

@@ -1,4 +1,4 @@
-import { Meta } from "@once-ui-system/core";
+import { Meta } from "@once-ui-system/core/modules";
 import { baseURL } from "@/resources";
 
 /** Page metadata with a canonical link, which Meta.generate only adds for multi-language pages. */

@@ -7,16 +7,18 @@ import "@/app/tailwind.css";
 import type { Viewport } from "next";
 import classNames from "classnames";
 
-import {
-  Background,
-  Column,
-  Flex,
-  Meta,
-  Opacity,
-  RevealFx,
-  SpacingToken,
-} from "@once-ui-system/core";
-import { Footer, Header, RouteGuard, Providers, EmailModal } from "@/components";
+import { Background } from "@once-ui-system/core/components/Background";
+import { Column } from "@once-ui-system/core/components/Column";
+import { Flex } from "@once-ui-system/core/components/Flex";
+import { RevealFx } from "@once-ui-system/core/components/RevealFx";
+import type { Opacity, SpacingToken } from "@once-ui-system/core";
+import { Meta } from "@once-ui-system/core/modules";
+// Direct paths: the components index also pulls the blog code into every page
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Providers } from "@/components/Providers";
+import { RouteGuard } from "@/components/RouteGuard";
+import { EmailModal } from "@/components/ui/EmailModal";
 import { baseURL, effects, fonts, style, dataStyle, home, person } from "@/resources";
 
 export async function generateMetadata() {

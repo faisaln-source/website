@@ -1,4 +1,8 @@
-import { Button, Column, Heading, Row, Text } from "@once-ui-system/core";
+import { Button } from "@once-ui-system/core/components/Button";
+import { Column } from "@once-ui-system/core/components/Column";
+import { Heading } from "@once-ui-system/core/components/Heading";
+import { Row } from "@once-ui-system/core/components/Row";
+import { Text } from "@once-ui-system/core/components/Text";
 
 export default function NotFound() {
   return (

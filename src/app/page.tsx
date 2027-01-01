@@ -1,4 +1,4 @@
-import { Schema } from "@once-ui-system/core";
+import { Schema } from "@once-ui-system/core/modules";
 import { home, about, person, baseURL } from "@/resources";
 import { JsonLd, business } from "@/utils/JsonLd";
 import { pageMeta } from "@/utils/pageMeta";

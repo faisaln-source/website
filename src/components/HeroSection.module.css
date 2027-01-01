@@ -57,7 +57,7 @@
 .bgArtwork {
   position: absolute;
   inset: 0;
-  background-image: url('/images/hero-bg.jpg');
+  background-image: url('/images/hero-bg.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -69,7 +69,7 @@
 }
 
 :global([data-theme="light"]) .bgArtwork {
-  background-image: url('/images/hero-bg-light.jpg');
+  background-image: url('/images/hero-bg-light.webp');
   opacity: 0.82;
   filter: saturate(1.08) contrast(1.04);
   mix-blend-mode: normal;
@@ -584,13 +584,14 @@
   }
 }
 
-/* ── Load order ── */
-.bgArtwork { opacity: 0; }
-/* words and screens show on first paint; only the artwork waits for its image */
+/* Tall screens only ever show the middle of the artwork: same picture, cropped file */
+@media (max-aspect-ratio: 13/16) {
+  .bgArtwork { background-image: url('/images/hero-bg-phone.webp'); }
+  :global([data-theme="light"]) .bgArtwork { background-image: url('/images/hero-bg-light-phone.webp'); }
+}
+
 .heroContent { animation: rise .7s cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes rise { from { transform: translateY(12px); } }
-.ready .bgArtwork { opacity: 0.72; }
-:global([data-theme="light"]) .ready .bgArtwork { opacity: 0.82; }
 @media (prefers-reduced-motion: reduce) { .heroContent { animation: none; } }
 
 /* ── Desktop hero CTAs ── */
@@ -693,8 +694,8 @@
 @media (prefers-reduced-motion: reduce) { .scene[data-on], .scene > .patch[data-on] { animation: none !important; } .cursor { display: none; } }
 
 /* quiet the artwork so the screens lead */
-.ready .bgArtwork { opacity: .4; }
-:global([data-theme="light"]) .ready .bgArtwork { opacity: 0.42 !important; }
+.bgArtwork { opacity: .4; }
+:global([data-theme="light"]) .bgArtwork { opacity: 0.42 !important; }
 
 /* keep the words readable over the artwork */
 :global([data-theme="light"]) .heroEyebrow { color: #7e3415; }
@@ -705,5 +706,5 @@
   :global([data-theme]) .bgCenterGradient { background: radial-gradient(ellipse 46% 62% at 22% 50%, color-mix(in srgb, var(--page-background) 88%, transparent) 0%, color-mix(in srgb, var(--page-background) 62%, transparent) 60%, transparent 100%), linear-gradient(0deg, color-mix(in srgb, var(--page-background) 30%, transparent), color-mix(in srgb, var(--page-background) 30%, transparent)); }
 }
 @media (max-width: 1023px) {
-  :global([data-theme="light"]) .ready .bgArtwork { opacity: .36 !important; }
+  :global([data-theme="light"]) .bgArtwork { opacity: .36 !important; }
 }

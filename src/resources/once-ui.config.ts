@@ -61,6 +61,7 @@ const label = Manrope({
 const code = JetBrains_Mono({
   variable: "--font-code",
   subsets: ["latin"],
+  preload: false, // only small numbers far down the page use it
   display: "swap",
 });
 

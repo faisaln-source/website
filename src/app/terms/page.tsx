@@ -1,4 +1,6 @@
-import { Column, Heading, Text } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core/components/Column";
+import { Heading } from "@once-ui-system/core/components/Heading";
+import { Text } from "@once-ui-system/core/components/Text";
 import { pageMeta } from "@/utils/pageMeta";
 
 export const metadata = pageMeta({

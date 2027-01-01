@@ -5,7 +5,7 @@ import { Text, Column } from "@once-ui-system/core";
 import styles from "./home.module.css";
 import ContactWithGlobe from "@/components/ui/contact-with-globe";
 import SwatchAccordion, { SwatchItem } from "@/components/ui/swatch-accordion";
-import { HeroSection } from "@/components";
+import { HeroSection } from "@/components/HeroSection";
 import { Showcase } from "@/components/Showcase";
 import { googleReviewLink } from "@/resources";
 import { RevealObserver } from "@/components/RevealObserver";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@once-ui-system/core";
-import { openEmailClient } from "@/components";
+import { openEmailClient } from "@/components/ui/EmailModal";
 
 interface SendEmailButtonProps {
   id: string;

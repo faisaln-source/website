@@ -1,7 +1,7 @@
 /* ── Hero band ── */
 .hero { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-top: calc(-1 * clamp(3.5rem, 6vw, 5.5rem) - 2.5rem); padding: 160px 0 96px; overflow: hidden; }
-.heroArt { position: absolute; inset: 0; background: url("/images/hero-bg.jpg") center 30% / cover no-repeat; opacity: .55; }
-:global([data-theme="light"]) .heroArt { background-image: url("/images/hero-bg-light.jpg"); opacity: .7; }
+.heroArt { position: absolute; inset: 0; background: url("/images/hero-bg.webp") center 30% / cover no-repeat; opacity: .55; }
+:global([data-theme="light"]) .heroArt { background-image: url("/images/hero-bg-light.webp"); opacity: .7; }
 .heroArt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--page-background) 35%, transparent) 0%, var(--page-background) 92%); }
 .heroInner { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
 .eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--brand-on-background-medium); }

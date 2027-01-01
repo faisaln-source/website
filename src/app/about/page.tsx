@@ -1,10 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import {
-  Icon,
-  Schema,
-  RevealFx,
-} from "@once-ui-system/core";
+import { Icon } from "@once-ui-system/core/components/Icon";
+import { RevealFx } from "@once-ui-system/core/components/RevealFx";
+import { Schema } from "@once-ui-system/core/modules";
 import { baseURL, about, person } from "@/resources";
 import { pageMeta } from "@/utils/pageMeta";
 import ProfileLanyard from "@/components/about/ProfileLanyard";

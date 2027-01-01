@@ -1,15 +1,9 @@
-import {
-  Column,
-  Heading,
-  Text,
-  Row,
-  Card,
-  Icon,
-  Button,
-  Line,
-  RevealFx,
-  Schema,
-} from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core/components/Column";
+import { Heading } from "@once-ui-system/core/components/Heading";
+import { Text } from "@once-ui-system/core/components/Text";
+import { Card } from "@once-ui-system/core/components/Card";
+import { Button } from "@once-ui-system/core/components/Button";
+import { Schema } from "@once-ui-system/core/modules";
 import { work, person, baseURL, about } from "@/resources";
 import { pageMeta } from "@/utils/pageMeta";
 import styles from "@/app/work/work.module.css";
