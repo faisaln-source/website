@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useInView, useReducedMotion } from "motion/react";
 
 /* ------------------------------------------------------------------ defaults */
@@ -672,15 +673,14 @@ export default function SwatchAccordion(props: SwatchAccordionProps) {
                   }}
                 >
                   <div className="swa-media" aria-hidden="true">
-                    <img
+                    <Image
                       className="swa-img"
                       src={image.src}
-                      srcSet={(image as any)?.srcSet}
+                      width={1200}
+                      height={896}
                       sizes="(max-width: 640px) 100vw, 1100px"
                       alt={image.alt || ""}
                       draggable={false}
-                      loading="eager"
-                      decoding="async"
                     />
                     <div className="swa-scrim" />
                   </div>

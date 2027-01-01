@@ -1,16 +1,9 @@
-import { Meta, Schema } from "@once-ui-system/core";
+import { Schema } from "@once-ui-system/core";
 import { home, about, person, baseURL } from "@/resources";
+import { pageMeta } from "@/utils/pageMeta";
 import HomeClient from "./HomeClient";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
-}
+export const metadata = pageMeta(home);
 
 export default function Home() {
   return (

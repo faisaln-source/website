@@ -13,8 +13,8 @@ import {
 } from "@/types";
 import { home, person, social } from "./content";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "https://makewise.vercel.app";
+// The public address, used in canonical links, the sitemap, sharing tags and schema
+const baseURL: string = "https://www.makewise.co.in";
 
 const routes: RoutesConfig = {
   "/": true,

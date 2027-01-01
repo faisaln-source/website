@@ -1,6 +1,12 @@
 import { Column, Heading, Text } from "@once-ui-system/core";
+import { pageMeta } from "@/utils/pageMeta";
 
-export const metadata = { title: "Terms of Service | MakeWise" };
+export const metadata = pageMeta({
+  title: "Terms of Service | MakeWise",
+  description:
+    "How MakeWise projects work: written quotes and scope, payment, who owns the code, revisions, support and liability.",
+  path: "/terms",
+});
 
 export default function Page() {
   return (

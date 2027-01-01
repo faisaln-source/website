@@ -173,7 +173,7 @@ export default async function RootLayout({
               <RouteGuard>{children}</RouteGuard>
             </Flex>
           </Flex>
-          <Footer />
+          <Footer year={new Date().getFullYear()} />
           <EmailModal />
         </Column>
       </Providers>

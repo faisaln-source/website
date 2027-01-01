@@ -59,11 +59,11 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: "/api/og/generate?title=MakeWise%20Digital%20Solutions",
   label: "Home",
-  title: "MakeWise Digital Solutions | POS, Clinic Software and Websites",
+  title: "POS, Clinic Software and Websites in Kerala | MakeWise",
   description:
-    "MakeWise builds fast websites, scalable web apps, POS software, and ATS-optimized resumes and portfolios, with direct developer access and agency-level quality.",
+    "MakeWise is a software studio in Kerala. We build restaurant POS, dental clinic software, business websites and web apps, at a price agreed in writing.",
   headline: (
     <>
       High-impact digital products,
@@ -91,9 +91,9 @@ const home: Home = {
 const about: About = {
   path: "/about",
   label: "About",
-  title: "About | MakeWise Digital Solutions",
+  title: "About MakeWise | Software Studio in Kerala, India",
   description:
-    "MakeWise is a direct-to-developer digital studio delivering websites, web apps, POS software, and resumes, built on direct collaboration.",
+    "MakeWise is a software studio in Kerala where you work directly with the developer. See how a project runs, from first message to handover.",
   tableOfContent: {
     display: true,
     subItems: false,
@@ -273,9 +273,9 @@ const blog: Blog = {
 const work: Work = {
   path: "/services",
   label: "Services",
-  title: "Services and Pricing | MakeWise Digital Solutions",
+  title: "Website, POS and Software Prices in Kerala | MakeWise",
   description:
-    "Explore MakeWise services and pricing, from ATS resumes to full-stack web apps and POS software.",
+    "Prices and timelines for restaurant POS, ClinicDesk dental software, business websites, web apps and ATS resumes. Prices start at ₹250.",
 };
 
 const gallery: Gallery = {

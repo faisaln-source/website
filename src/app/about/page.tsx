@@ -2,23 +2,15 @@ import React from "react";
 import Link from "next/link";
 import {
   Icon,
-  Meta,
   Schema,
   RevealFx,
 } from "@once-ui-system/core";
 import { baseURL, about, person } from "@/resources";
+import { pageMeta } from "@/utils/pageMeta";
 import ProfileLanyard from "@/components/about/ProfileLanyard";
 import styles from "./About.module.css";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: about.title,
-    description: about.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,
-    path: about.path,
-  });
-}
+export const metadata = pageMeta(about);
 
 const STATS = [
   {

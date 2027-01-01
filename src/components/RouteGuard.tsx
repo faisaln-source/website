@@ -87,7 +87,9 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     );
   }
 
-  if (!isRouteEnabled) {
+  // /blog and /gallery check their switch on the server, so they answer with a real 404 status
+  const checkedOnServer = /^\/(blog|gallery)(\/|$)/.test(pathname ?? "");
+  if (!isRouteEnabled && !checkedOnServer) {
     return <NotFound />;
   }
 

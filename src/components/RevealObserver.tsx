@@ -6,6 +6,10 @@ import { useEffect } from "react";
 export function RevealObserver() {
   useEffect(() => {
     const root = document.documentElement;
+    // What is already on screen stays visible; hiding it again would delay the first view
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-in");
+    });
     root.classList.add("reveal-ready");
     const io = new IntersectionObserver(
       (entries) => {

@@ -112,7 +112,7 @@ export default function ProfileLanyard() {
         ctxF.fillStyle = '#64748b';
         ctxF.font = '800 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctxF.textAlign = 'center';
-        ctxF.fillText('makewise.vercel.app', canvasFront.width / 2, 1840);
+        ctxF.fillText('www.makewise.co.in', canvasFront.width / 2, 1840);
 
         setFrontImage(canvasFront.toDataURL('image/png'));
       }

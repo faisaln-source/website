@@ -24,8 +24,16 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The old Vercel address serves the same site; send visitors and search engines to the real one
       {
-        source: "/work",
+        source: "/:path*",
+        has: [{ type: "host", value: "makewise.vercel.app" }],
+        destination: "https://www.makewise.co.in/:path*",
+        permanent: true,
+      },
+      // /work/* only holds the template's sample projects
+      {
+        source: "/work/:path*",
         destination: "/services",
         permanent: true,
       },

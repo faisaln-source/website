@@ -8,10 +8,10 @@ import {
   Button,
   Line,
   RevealFx,
-  Meta,
   Schema,
 } from "@once-ui-system/core";
 import { work, person, baseURL, about } from "@/resources";
+import { pageMeta } from "@/utils/pageMeta";
 import styles from "@/app/work/work.module.css";
 import sv from "./services.module.css";
 import { ServicesList } from "./ServicesList";
@@ -19,15 +19,7 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { ScrollTopOnMount } from "@/app/work/ScrollTopOnMount";
 import { SendEmailButton } from "@/app/work/SendEmailButton";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: work.title,
-    description: work.description,
-    baseURL: baseURL,
-    path: "/services",
-    image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,
-  });
-}
+export const metadata = pageMeta(work);
 
 export type Service = (typeof services)[number];
 
@@ -262,7 +254,7 @@ export default function ServicesPage() {
         fillWidth
       >
         <Column gap="16" horizontal="center" align="center" fillWidth>
-          <Heading variant="display-strong-xs" wrap="balance" align="center">
+          <Heading as="h2" variant="display-strong-xs" wrap="balance" align="center">
             Not sure which service you need?
           </Heading>
           <Text

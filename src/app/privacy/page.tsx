@@ -1,6 +1,12 @@
 import { Column, Heading, Text } from "@once-ui-system/core";
+import { pageMeta } from "@/utils/pageMeta";
 
-export const metadata = { title: "Privacy Policy | MakeWise" };
+export const metadata = pageMeta({
+  title: "Privacy Policy | MakeWise",
+  description:
+    "What MakeWise collects when you contact us, why we keep it, how long we keep it, and how to see, correct or delete it.",
+  path: "/privacy",
+});
 
 export default function Page() {
   return (

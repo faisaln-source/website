@@ -5,16 +5,15 @@ import { person, social } from "@/resources";
 import styles from "./Footer.module.scss";
 import { openEmailClient } from "@/components/ui/EmailModal";
 
-export const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
+/** `year` comes from the server: reading the clock here breaks hydration once the year changes. */
+export const Footer = ({ year }: { year: number }) => {
   return (
     <Row as="footer" fillWidth padding="8" horizontal="center" direction="column">
       <nav className={styles.top} aria-label="Footer">
         <div>
           {/* biome-ignore lint/performance/noImgElement: two small static logos swapped by theme */}
-          <img className={styles.logoLight} src="/images/logo-light-trim.png" alt="MakeWise Digital Solutions" width={84} height={54} />
-          <img className={styles.logoDark} src="/images/logo-dark-trim.png" alt="MakeWise Digital Solutions" width={84} height={54} />
+          <img className={styles.logoLight} src="/images/logo-light-trim.png" alt="MakeWise Digital Solutions" width={117} height={76} loading="lazy" />
+          <img className={styles.logoDark} src="/images/logo-dark-trim.png" alt="MakeWise Digital Solutions" width={117} height={76} loading="lazy" />
           <p className={styles.muted}>Software, websites and resumes, built in Kerala, India.</p>
         </div>
         <ul className={styles.links}>
@@ -42,7 +41,7 @@ export const Footer = () => {
         }}
       >
         <Text variant="body-default-s" onBackground="neutral-strong">
-          <Text onBackground="neutral-weak">© {currentYear} MakeWise Digital Solutions · +91 70120 80365 · </Text>
+          <Text onBackground="neutral-weak">© {year} MakeWise Digital Solutions · +91 70120 80365 · </Text>
           <SmartLink
             href="mailto:makewisedigitalsolution@gmail.com"
             onClick={(e) => {
